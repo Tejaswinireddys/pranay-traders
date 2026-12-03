@@ -1,36 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { GalleryItem } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Images, X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import galWarehouse from "@/assets/gal_warehouse.jpg";
-import galTruck from "@/assets/gal_truck.jpg";
 import galPacking from "@/assets/gal_packing.jpg";
 import galWood from "@/assets/gal_wood.jpg";
 import galQuality from "@/assets/gal_quality.jpg";
-import prodBulk from "@/assets/prod_bulk.jpg";
 import prodWood from "@/assets/prod_wood.jpg";
 import prodIndustrial from "@/assets/prod_industrial.jpg";
 
-// Default showcase images — shown when the owner has not uploaded their own yet.
+// Balanced 6-card (3x2) showcase grid featuring real cropped charcoal stock & operations.
 const DEFAULTS = [
-  { img: galWarehouse, caption: "Organised warehouse storage", category: "Warehouse" },
-  { img: prodBulk, caption: "Bulk charcoal sacks ready for dispatch", category: "Stock" },
-  { img: galTruck, caption: "Loading charcoal for delivery", category: "Loading" },
-  { img: galPacking, caption: "Packing charcoal into woven sacks", category: "Packaging" },
-  { img: prodIndustrial, caption: "Industrial charcoal supply yard", category: "Stock" },
-  { img: galWood, caption: "Seasoned hardwood logs", category: "Raw Material" },
-  { img: galQuality, caption: "Quality inspection of charcoal", category: "Quality" },
-  { img: prodWood, caption: "Premium hardwood lump charcoal", category: "Products" },
+  {
+    img: prodIndustrial,
+    caption: "Export-grade dense cylindrical hardwood charcoal",
+    category: "Export Grade",
+  },
+  {
+    img: prodWood,
+    caption: "Screened natural hardwood lump charcoal",
+    category: "Lump Charcoal",
+  },
+  {
+    img: galQuality,
+    caption: "Pre-dispatch batch grading and moisture check",
+    category: "Quality Control",
+  },
+  {
+    img: galWarehouse,
+    caption: "Dry warehouse storage for bulk dispatch",
+    category: "Warehouse",
+  },
+  {
+    img: galPacking,
+    caption: "Weighing and packing into heavy-duty woven sacks",
+    category: "Packaging",
+  },
+  {
+    img: galWood,
+    caption: "Seasoned hardwood timber raw material",
+    category: "Raw Material",
+  },
 ];
 
 export default function Gallery() {
   const { data, isLoading } = useQuery<GalleryItem[]>({
     queryKey: ["/api/gallery"],
+    retry: false,
   });
-  const [lightbox, setLightbox] = useState<string | null>(null);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const uploaded = data ?? [];
+  const uploaded = Array.isArray(data) ? data : [];
   const items =
     uploaded.length > 0
       ? uploaded.map((g) => ({
@@ -40,53 +61,70 @@ export default function Gallery() {
         }))
       : DEFAULTS;
 
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowRight")
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % items.length));
+      if (e.key === "ArrowLeft")
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + items.length) % items.length
+        );
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIdx, items.length]);
+
+  const activeItem = lightboxIdx !== null ? items[lightboxIdx] : null;
+
   return (
     <div>
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <span className="text-sm font-bold uppercase tracking-wider text-primary">
-            Gallery
+            Operations &amp; Stock Gallery
           </span>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Our charcoal, stock &amp; operations
+            Our charcoal stock, grading &amp; handling
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            A look at our charcoal stock, packaging, loading, delivery,
-            warehouse and day-to-day trading work.
+            Real stock close-ups, batch inspection, and packaging operations
+            from our Andhra Pradesh supply network.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => (
               <Skeleton key={i} className="aspect-[4/3] w-full rounded-xl" />
             ))}
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => (
               <button
                 key={i}
-                onClick={() => setLightbox(item.img)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-card-border bg-card text-left hover-elevate"
+                onClick={() => setLightboxIdx(i)}
+                className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-card-border bg-muted/20 text-left hover-elevate"
                 data-testid={`gallery-item-${i}`}
               >
                 <img
                   src={item.img}
                   alt={item.caption || "Charcoal gallery image"}
-                  loading="lazy"
+                  loading={i < 3 ? "eager" : "lazy"}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4 pt-12">
                   {item.category && (
-                    <span className="text-[0.65rem] font-bold uppercase tracking-wider text-primary">
+                    <span className="text-[0.68rem] font-bold uppercase tracking-wider text-primary">
                       {item.category}
                     </span>
                   )}
                   {item.caption && (
-                    <p className="text-sm font-semibold text-white">
+                    <p className="mt-0.5 text-sm font-semibold text-white">
                       {item.caption}
                     </p>
                   )}
@@ -96,33 +134,97 @@ export default function Gallery() {
           </div>
         )}
 
-        {!isLoading && uploaded.length === 0 && (
-          <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
-            <Images className="h-4 w-4" /> Sample gallery shown. The owner can
-            upload real photos from the admin panel.
-          </p>
-        )}
+        {/* REAL YARD STOCK INSPECTION VIDEO */}
+        <div className="mt-16 rounded-2xl border border-card-border bg-card p-6 sm:p-8">
+          <div className="grid items-center gap-8 lg:grid-cols-5">
+            <div className="lg:col-span-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
+                <Volume2 className="h-3.5 w-3.5" /> Unedited Yard Check
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-extrabold text-foreground">
+                Live Bag-Dump &amp; Density Check
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Unmute the clip to hear the crisp metallic clink of fully
+                carbonized, high-density hardwood logs pouring out with minimal
+                dust—a reliable field test experienced charcoal buyers look for.
+              </p>
+            </div>
+            <div className="flex justify-center lg:col-span-3">
+              <video
+                src="/media/charcoal-inspection-clip.mp4"
+                poster={prodIndustrial}
+                controls
+                playsInline
+                preload="metadata"
+                className="max-h-[420px] w-full max-w-md rounded-xl border border-border bg-black object-contain shadow-md"
+              />
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* LIGHTBOX */}
-      {lightbox && (
+      {/* LIGHTBOX WITH PREV / NEXT & CAPTIONS */}
+      {activeItem && lightboxIdx !== null && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
-          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/92 p-4"
+          onClick={() => setLightboxIdx(null)}
           data-testid="gallery-lightbox"
         >
           <button
-            className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white"
+            onClick={() => setLightboxIdx(null)}
+            className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
+
+          {items.length > 1 && (
+            <>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((lightboxIdx - 1 + items.length) % items.length);
+                }}
+                className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((lightboxIdx + 1) % items.length);
+                }}
+                className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                aria-label="Next image"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+            </>
+          )}
+
           <img
-            src={lightbox}
-            alt="Enlarged gallery image"
-            className="max-h-[90vh] max-w-full rounded-lg object-contain"
+            src={activeItem.img}
+            alt={activeItem.caption || "Enlarged gallery image"}
+            className="max-h-[80vh] max-w-[90vw] rounded-lg object-contain"
             onClick={(e) => e.stopPropagation()}
           />
+          <div
+            className="mt-4 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {activeItem.category && (
+              <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                {activeItem.category} · {lightboxIdx + 1} / {items.length}
+              </p>
+            )}
+            {activeItem.caption && (
+              <p className="mt-1 text-sm font-medium text-white">
+                {activeItem.caption}
+              </p>
+            )}
+          </div>
         </div>
       )}
     </div>

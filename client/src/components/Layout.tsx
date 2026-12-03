@@ -1,7 +1,7 @@
 import { ReactNode, useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Logo } from "./Logo";
-import { BUSINESS, whatsappLink, gmailComposeLink } from "@/lib/business";
+import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
 import { Button } from "@/components/ui/button";
 import {
   Menu,
@@ -19,18 +19,18 @@ import { SiWhatsapp } from "react-icons/si";
 
 const NAV = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Products", href: "/products" },
+  { label: "Exports & Logistics", href: "/exports" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Updates", href: "/updates" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 function useTheme() {
   const [dark, setDark] = useState(true);
   useEffect(() => {
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = true || prefers; // default to dark for charcoal mood
+    const saved = localStorage.getItem("pt-theme");
+    const initial = saved ? saved === "dark" : true;
     setDark(initial);
     document.documentElement.classList.toggle("dark", initial);
   }, []);
@@ -38,6 +38,7 @@ function useTheme() {
     setDark((d) => {
       const next = !d;
       document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("pt-theme", next ? "dark" : "light");
       return next;
     });
   };
@@ -52,7 +53,7 @@ function Navbar() {
   useEffect(() => setOpen(false), [location]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" data-testid="link-home-logo">
           <Logo />
@@ -65,7 +66,7 @@ function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                data-testid={`link-nav-${item.label.toLowerCase()}`}
+                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors hover-elevate ${
                   active
                     ? "text-primary"
@@ -93,7 +94,7 @@ function Navbar() {
               className="font-semibold"
               data-testid="button-nav-quote"
             >
-              Request Bulk Quote
+              Request Quote
             </Button>
           </Link>
           <button
@@ -114,7 +115,7 @@ function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                data-testid={`link-mobilenav-${item.label.toLowerCase()}`}
+                data-testid={`link-mobilenav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`rounded-md px-3 py-3 text-base font-semibold hover-elevate ${
                   location === item.href ? "text-primary" : "text-foreground"
                 }`}
@@ -124,7 +125,7 @@ function Navbar() {
             ))}
             <Link href="/contact" className="mt-2">
               <Button className="w-full font-semibold" data-testid="button-mobile-quote">
-                Request Bulk Quote
+                Request Quote
               </Button>
             </Link>
           </nav>
@@ -139,59 +140,65 @@ function Footer() {
     <footer className="border-t border-border bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-1">
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-sidebar-foreground/70">
-            Trusted wood charcoal suppliers and traders based in Andhra Pradesh,
-            India. Quality supply, timely delivery and honest pricing for bulk
-            and retail buyers.
+          <Logo inverted />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-sidebar-foreground/75">
+            Direct wood charcoal trader based in Andhra Pradesh, India.
+            Supplying graded hardwood charcoal for domestic full-truckload
+            buyers and international container exports.
           </p>
           <div className="mt-5 flex gap-3">
+            {BUSINESS.showSocials && (
+              <>
+                <a
+                  href={BUSINESS.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  data-testid="link-footer-linkedin"
+                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                >
+                  <Linkedin className="h-4 w-4" />
+                </a>
+                <a
+                  href={BUSINESS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  data-testid="link-footer-instagram"
+                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a
+                  href={BUSINESS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  data-testid="link-footer-facebook"
+                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+              </>
+            )}
             <a
-              href={BUSINESS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              data-testid="link-footer-linkedin"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
-            <a
-              href={BUSINESS.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              data-testid="link-footer-instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-            >
-              <Instagram className="h-4 w-4" />
-            </a>
-            <a
-              href={BUSINESS.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              data-testid="link-footer-facebook"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-            >
-              <Facebook className="h-4 w-4" />
-            </a>
-            <a
-              href={whatsappLink("Hello Pranay Traders, I would like to enquire about charcoal supply.")}
+              href={whatsappLink(
+                "Hello Pranay Traders, I would like to request a charcoal quote."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
               data-testid="link-footer-whatsapp"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+              className="inline-flex items-center gap-2 rounded-md border border-sidebar-border px-3 py-2 text-xs font-semibold text-sidebar-foreground hover:border-primary hover:text-primary"
             >
-              <SiWhatsapp className="h-4 w-4" />
+              <SiWhatsapp className="h-4 w-4 text-[#25D366]" /> WhatsApp Desk
             </a>
           </div>
         </div>
 
         <div>
           <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">
-            Quick Links
+            Navigation
           </h4>
           <ul className="space-y-2.5 text-sm">
             {NAV.map((item) => (
@@ -199,7 +206,7 @@ function Footer() {
                 <Link
                   href={item.href}
                   className="text-sidebar-foreground/75 hover:text-primary"
-                  data-testid={`link-footer-${item.label.toLowerCase()}`}
+                  data-testid={`link-footer-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                 >
                   {item.label}
                 </Link>
@@ -210,19 +217,35 @@ function Footer() {
 
         <div>
           <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">
-            Products
+            Charcoal Grades
           </h4>
           <ul className="space-y-2.5 text-sm text-sidebar-foreground/75">
-            <li>Wood Charcoal</li>
-            <li>Bulk Charcoal Bags</li>
-            <li>Restaurant / BBQ Charcoal</li>
-            <li>Industrial Charcoal Supply</li>
+            <li>
+              <Link href="/products#wood-charcoal" className="hover:text-primary">
+                Hardwood Lump Charcoal
+              </Link>
+            </li>
+            <li>
+              <Link href="/products#bbq-charcoal" className="hover:text-primary">
+                Restaurant &amp; BBQ Grade
+              </Link>
+            </li>
+            <li>
+              <Link href="/products#bulk-bags" className="hover:text-primary">
+                Wholesale &amp; OEM Bags
+              </Link>
+            </li>
+            <li>
+              <Link href="/products#industrial" className="hover:text-primary">
+                Industrial &amp; Export Bulk
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div>
           <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">
-            Get in Touch
+            Trade Desk
           </h4>
           <ul className="space-y-3 text-sm text-sidebar-foreground/75">
             <li className="flex items-start gap-2.5">
@@ -233,42 +256,29 @@ function Footer() {
             </li>
             <li className="flex items-start gap-2.5">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <div className="flex flex-col">
-                <a
-                  href={gmailComposeLink(
-                    BUSINESS.emailPrimary,
-                    "Charcoal Inquiry — Pranay Traders"
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary"
-                >
-                  {BUSINESS.emailPrimary}
-                </a>
-                <a
-                  href={gmailComposeLink(
-                    BUSINESS.emailSecondary,
-                    "Charcoal Inquiry — Pranay Traders"
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary"
-                >
-                  {BUSINESS.emailSecondary}
-                </a>
-              </div>
+              <a
+                href={mailtoLink(
+                  BUSINESS.emailPrimary,
+                  "Charcoal Inquiry — Pranay Traders"
+                )}
+                className="hover:text-primary"
+              >
+                {BUSINESS.emailPrimary}
+              </a>
             </li>
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              {BUSINESS.location}
+              <span>{BUSINESS.location}</span>
             </li>
           </ul>
         </div>
       </div>
+
+      {/* Extra bottom/right padding ensures the floating WhatsApp icon never overlaps footer text */}
       <div className="border-t border-sidebar-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-sidebar-foreground/55 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-20 pt-5 text-xs text-sidebar-foreground/60 sm:flex-row sm:pb-6 sm:pl-6 sm:pr-24 lg:pl-8 lg:pr-24">
           <p>© {new Date().getFullYear()} Pranay Traders. All rights reserved.</p>
-          <p>Wood Charcoal Suppliers · Andhra Pradesh, India</p>
+          <p>Domestic Bulk &amp; Global Charcoal Exports · Andhra Pradesh, India</p>
         </div>
       </div>
     </footer>
@@ -285,9 +295,9 @@ function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       data-testid="button-whatsapp-float"
-      className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+      className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition-transform hover:scale-105"
     >
-      <SiWhatsapp className="h-7 w-7" />
+      <SiWhatsapp className="h-6 w-6" />
     </a>
   );
 }

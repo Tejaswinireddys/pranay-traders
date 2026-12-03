@@ -1,20 +1,27 @@
 // Central business configuration for Pranay Traders.
 export const BUSINESS = {
   name: "Pranay Traders",
-  tagline: "Reliable Wood Charcoal Suppliers from Andhra Pradesh",
-  subTagline: "Quality Charcoal for Bulk and Retail Trading",
+  tagline: "Graded Hardwood Charcoal, Direct from Andhra Pradesh",
+  subTagline: "Domestic Full-Truckload Supply & Global Container Exports",
   location: "Andhra Pradesh, India",
   phoneDisplay: "+91 99486 82259",
   phoneRaw: "+919948682259",
   whatsapp: "919948682259",
-  emailPrimary: "pranaytradersap@gmail.com",
-  emailSecondary: "contact@pranaytraders.com",
+  emailPrimary: "contact@pranaytraders.com",
+  emailSecondary: "pranaytradersap@gmail.com",
+  // Set showSocials to true once official LinkedIn / Instagram profiles are active with posts.
+  showSocials: false,
   linkedin: "https://www.linkedin.com/company/pranay-traders",
   instagram: "https://www.instagram.com/pranaytradersap",
   instagramHandle: "@pranaytradersap",
   facebook: "https://www.facebook.com/pranaytraders.ap",
   linkedinName: "Pranay Traders",
-  // Google Maps embed centered on Andhra Pradesh
+  exportPorts: [
+    "Visakhapatnam Port (INVTZ)",
+    "Krishnapatnam Port (INKRI)",
+    "Kakinada Port (INKAK)",
+    "Chennai Port (INMAA)",
+  ],
   mapsEmbed:
     "https://www.google.com/maps?q=Andhra+Pradesh,+India&output=embed",
 } as const;
@@ -24,9 +31,10 @@ export function whatsappLink(message?: string) {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-// Opens Gmail's compose window in the browser, addressed to the given email.
-export function gmailComposeLink(to: string, subject?: string) {
-  const params = new URLSearchParams({ view: "cm", fs: "1", to });
-  if (subject) params.set("su", subject);
-  return `https://mail.google.com/mail/?${params.toString()}`;
+export function mailtoLink(to: string, subject?: string, body?: string) {
+  const params = new URLSearchParams();
+  if (subject) params.set("subject", subject);
+  if (body) params.set("body", body);
+  const qs = params.toString();
+  return qs ? `mailto:${to}?${qs}` : `mailto:${to}`;
 }

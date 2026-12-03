@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import type { Post } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import { Megaphone, X } from "lucide-react";
 
 const CATEGORIES = [
@@ -23,11 +25,14 @@ function formatDate(ts: number) {
 }
 
 export default function Updates() {
-  const { data, isLoading } = useQuery<Post[]>({ queryKey: ["/api/posts"] });
+  const { data, isLoading } = useQuery<Post[]>({
+    queryKey: ["/api/posts"],
+    retry: false,
+  });
   const [filter, setFilter] = useState("All");
   const [lightbox, setLightbox] = useState<string | null>(null);
 
-  const posts = data ?? [];
+  const posts = Array.isArray(data) ? data : [];
   const filtered =
     filter === "All" ? posts : posts.filter((p) => p.category === filter);
 
@@ -36,20 +41,19 @@ export default function Updates() {
       <section className="border-b border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <span className="text-sm font-bold uppercase tracking-wider text-primary">
-            Updates &amp; Posts
+            Dispatch &amp; Stock Updates
           </span>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
             News from Pranay Traders
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Stock updates, new arrivals, delivery photos, supply news and
-            business announcements.
+            Recent stock arrivals, bulk dispatches, and seasonal supply
+            announcements.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        {/* Filters */}
         <div className="mb-8 flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
@@ -74,16 +78,21 @@ export default function Updates() {
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card py-20 text-center">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-20 text-center">
             <Megaphone className="h-10 w-10 text-muted-foreground" />
             <h3 className="mt-4 font-display text-lg font-bold text-foreground">
-              No updates yet
+              Live stock availability on request
             </h3>
-            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+            <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
               {filter === "All"
-                ? "New stock updates, arrivals and announcements will appear here. The owner can post them from the admin panel."
-                : `No posts in "${filter}" yet. Try another category.`}
+                ? "Contact our trading desk directly for current ready stock, batch photos, and immediate dispatch schedules."
+                : `No posts in "${filter}" yet. Try another category or reach out directly for current stock.`}
             </p>
+            <Link href="/contact" className="mt-5">
+              <Button size="sm" className="font-semibold">
+                Check Current Stock
+              </Button>
+            </Link>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

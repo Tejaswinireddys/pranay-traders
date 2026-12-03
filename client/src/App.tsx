@@ -1,5 +1,4 @@
 import { Switch, Route, Router, useLocation } from "wouter";
-import { useHashLocation } from "wouter/use-hash-location";
 import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -10,6 +9,7 @@ import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Products from "@/pages/Products";
+import Exports from "@/pages/Exports";
 import Gallery from "@/pages/Gallery";
 import Updates from "@/pages/Updates";
 import Contact from "@/pages/Contact";
@@ -32,6 +32,7 @@ function AppRouter() {
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
         <Route path="/products" component={Products} />
+        <Route path="/exports" component={Exports} />
         <Route path="/gallery" component={Gallery} />
         <Route path="/updates" component={Updates} />
         <Route path="/contact" component={Contact} />
@@ -48,7 +49,7 @@ function App() {
       <TooltipProvider>
         <AdminProvider>
           <Toaster />
-          <Router hook={useHashLocation}>
+          <Router>
             <AppRouter />
           </Router>
         </AdminProvider>
