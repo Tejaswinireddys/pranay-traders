@@ -141,9 +141,6 @@ function LoginScreen() {
             {loading ? "Signing in..." : "Sign In"}
           </Button>
         </form>
-        <p className="mt-4 text-center text-xs text-muted-foreground">
-          Default password: <span className="font-mono font-semibold">pranay@2024</span>
-        </p>
       </div>
     </div>
   );

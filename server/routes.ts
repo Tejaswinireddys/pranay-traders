@@ -8,13 +8,13 @@ import {
   insertInquirySchema,
 } from "@shared/schema";
 
-// Simple admin auth. The owner logs in with this password; the client then
-// sends it on every admin write request via the x-admin-token header.
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "pranay@2024";
+// Simple admin auth. Set ADMIN_PASSWORD in the environment. There is no
+// default. The client sends that value on admin writes via x-admin-token.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD?.trim() ?? "";
 
 function requireAdmin(req: Request, res: Response, next: NextFunction) {
   const token = req.header("x-admin-token");
-  if (token !== ADMIN_PASSWORD) {
+  if (!ADMIN_PASSWORD || token !== ADMIN_PASSWORD) {
     return res.status(401).json({ message: "Unauthorized" });
   }
   next();
@@ -30,10 +30,10 @@ export async function registerRoutes(
   // ---- Admin login ----
   app.post("/api/admin/login", (req, res) => {
     const { password } = req.body ?? {};
-    if (password === ADMIN_PASSWORD) {
-      return res.json({ token: ADMIN_PASSWORD });
+    if (!ADMIN_PASSWORD || password !== ADMIN_PASSWORD) {
+      return res.status(401).json({ message: "Incorrect password" });
     }
-    return res.status(401).json({ message: "Incorrect password" });
+    return res.json({ token: ADMIN_PASSWORD });
   });
 
   // ---- Posts (public read) ----
