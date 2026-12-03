@@ -149,36 +149,42 @@ function Footer() {
           <div className="mt-5 flex gap-3">
             {BUSINESS.showSocials && (
               <>
-                <a
-                  href={BUSINESS.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  data-testid="link-footer-linkedin"
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-                <a
-                  href={BUSINESS.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  data-testid="link-footer-instagram"
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-                >
-                  <Instagram className="h-4 w-4" />
-                </a>
-                <a
-                  href={BUSINESS.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  data-testid="link-footer-facebook"
-                  className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
+                {BUSINESS.linkedin && (
+                  <a
+                    href={BUSINESS.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    data-testid="link-footer-linkedin"
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                  </a>
+                )}
+                {BUSINESS.instagram && (
+                  <a
+                    href={BUSINESS.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    data-testid="link-footer-instagram"
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                  >
+                    <Instagram className="h-4 w-4" />
+                  </a>
+                )}
+                {BUSINESS.facebook && (
+                  <a
+                    href={BUSINESS.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    data-testid="link-footer-facebook"
+                    className="flex h-9 w-9 items-center justify-center rounded-md border border-sidebar-border hover-elevate"
+                  >
+                    <Facebook className="h-4 w-4" />
+                  </a>
+                )}
               </>
             )}
             <a

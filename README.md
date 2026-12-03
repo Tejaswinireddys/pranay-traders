@@ -5,7 +5,7 @@ A modern, mobile-friendly business website for **Pranay Traders**, a wood charco
 ## Features
 
 - **Home, About, Products, Gallery, Updates, Contact** pages
-- **Owner admin panel** (`/#/admin`) with password login
+- **Owner admin panel** (`/admin`) with password login
   - Create posts with photo uploads (stock updates, new arrivals, delivery photos, announcements)
   - Manage gallery photos
   - View customer inquiries submitted from the contact form
@@ -15,7 +15,7 @@ A modern, mobile-friendly business website for **Pranay Traders**, a wood charco
 
 ## Tech Stack
 
-- **Frontend:** React + Vite + Tailwind CSS + shadcn/ui + wouter (hash routing)
+- **Frontend:** React + Vite + Tailwind CSS + shadcn/ui + wouter (path routing)
 - **Backend:** Express + SQLite (better-sqlite3) + Drizzle ORM
 - **Data model:** posts, gallery items, inquiries (see `shared/schema.ts`)
 
@@ -41,11 +41,11 @@ NODE_ENV=production node dist/index.cjs
 
 ## Admin Access
 
-Default admin password: `pranay@2024` (override with the `ADMIN_PASSWORD` environment variable).
+Set `ADMIN_PASSWORD` before starting the server. Login is disabled when that variable is unset. Do not commit the password. See `.env.example`.
 
 ## Contact
 
 - **Phone / WhatsApp:** +91 99486 82259
 - **Email:** pranaytradersap@gmail.com · contact@pranaytraders.com
 - **Location:** Andhra Pradesh, India
-- **Instagram:** @pranaytraders_ap
+- **LinkedIn / Instagram:** set `VITE_LINKEDIN_URL` and `VITE_INSTAGRAM_URL` (see `.env.example`). Icons stay hidden until those are set.
