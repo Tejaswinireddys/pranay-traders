@@ -500,31 +500,35 @@ export default function Contact() {
                 </div>
               </div>
 
-              {BUSINESS.showSocials && (
+              {BUSINESS.showSocials && (BUSINESS.linkedin || BUSINESS.instagram) && (
                 <div className="rounded-xl border border-card-border bg-card p-5">
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Follow Us
                   </p>
                   <div className="mt-3 flex flex-wrap gap-3">
-                    <a
-                      href={BUSINESS.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
-                      data-testid="link-contact-linkedin"
-                    >
-                      <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
-                    </a>
-                    <a
-                      href={BUSINESS.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
-                      data-testid="link-contact-instagram"
-                    >
-                      <Instagram className="h-4 w-4 text-primary" />{" "}
-                      {BUSINESS.instagramHandle}
-                    </a>
+                    {BUSINESS.linkedin && (
+                      <a
+                        href={BUSINESS.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
+                        data-testid="link-contact-linkedin"
+                      >
+                        <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
+                      </a>
+                    )}
+                    {BUSINESS.instagram && (
+                      <a
+                        href={BUSINESS.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
+                        data-testid="link-contact-instagram"
+                      >
+                        <Instagram className="h-4 w-4 text-primary" />{" "}
+                        {BUSINESS.instagramHandle || "Instagram"}
+                      </a>
+                    )}
                   </div>
                 </div>
               )}

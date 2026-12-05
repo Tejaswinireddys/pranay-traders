@@ -1,4 +1,27 @@
 // Central business configuration for Pranay Traders.
+
+// TODO: official profile URLs. Replace a marker below, or set the matching
+// VITE_* variable at build time. Values containing "TODO" are not linked.
+const SOCIAL_FALLBACKS = {
+  linkedin: "TODO_LINKEDIN_URL",
+  instagram: "TODO_INSTAGRAM_URL",
+  facebook: "TODO_FACEBOOK_URL",
+  instagramHandle: "TODO_INSTAGRAM_HANDLE",
+} as const;
+
+function configuredUrl(envValue: string | undefined, fallback: string): string {
+  const candidate = (envValue ?? "").trim() || fallback;
+  if (!candidate || candidate.includes("TODO")) return "";
+  if (!/^https:\/\//i.test(candidate)) return "";
+  return candidate;
+}
+
+function configuredHandle(envValue: string | undefined, fallback: string): string {
+  const candidate = (envValue ?? "").trim() || fallback;
+  if (!candidate || candidate.includes("TODO")) return "";
+  return candidate;
+}
+
 export const BUSINESS = {
   name: "Pranay Traders",
   tagline: "Graded Hardwood Charcoal, Direct from Andhra Pradesh",
@@ -9,12 +32,18 @@ export const BUSINESS = {
   whatsapp: "919948682259",
   emailPrimary: "contact@pranaytraders.com",
   emailSecondary: "pranaytradersap@gmail.com",
-  // Set showSocials to true once official LinkedIn / Instagram profiles are active with posts.
-  showSocials: false,
-  linkedin: "https://www.linkedin.com/company/pranay-traders",
-  instagram: "https://www.instagram.com/pranaytradersap",
-  instagramHandle: "@pranaytradersap",
-  facebook: "https://www.facebook.com/pranaytraders.ap",
+  // Icons render only when a real https URL is configured.
+  showSocials: true,
+  linkedin: configuredUrl(import.meta.env.VITE_LINKEDIN_URL, SOCIAL_FALLBACKS.linkedin),
+  instagram: configuredUrl(
+    import.meta.env.VITE_INSTAGRAM_URL,
+    SOCIAL_FALLBACKS.instagram,
+  ),
+  instagramHandle: configuredHandle(
+    import.meta.env.VITE_INSTAGRAM_HANDLE,
+    SOCIAL_FALLBACKS.instagramHandle,
+  ),
+  facebook: configuredUrl(import.meta.env.VITE_FACEBOOK_URL, SOCIAL_FALLBACKS.facebook),
   linkedinName: "Pranay Traders",
   exportPorts: [
     "Visakhapatnam Port (INVTZ)",

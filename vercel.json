@@ -3,7 +3,7 @@
   "outputDirectory": "dist/public",
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|robots\\.txt|sitemap\\.xml|og-image\\.jpg).*)",
       "destination": "/index.html"
     }
   ]
