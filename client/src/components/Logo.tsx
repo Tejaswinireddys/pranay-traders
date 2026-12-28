@@ -1,17 +1,16 @@
 import { BUSINESS } from "@/lib/business";
 import badge from "@/assets/logo-badge.webp";
-import mark from "@/assets/logo-mark.webp";
 
-/** Header logo: the flame from the badge, with the name as readable text. */
+/** Header logo: the full badge, with the name repeated as readable text. */
 export function Logo() {
   return (
     <div className="flex items-center gap-2.5" data-testid="logo">
       <img
-        src={mark}
+        src={badge}
         alt=""
-        width={44}
-        height={44}
-        className="h-11 w-11 shrink-0"
+        width={480}
+        height={480}
+        className="h-14 w-14 shrink-0 lg:h-[4.25rem] lg:w-[4.25rem]"
       />
       <div className="leading-none">
         <span className="block font-display text-[1.05rem] font-extrabold tracking-tight text-foreground">

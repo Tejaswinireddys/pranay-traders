@@ -104,7 +104,7 @@ function Hero() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-[#090706] text-white">
+    <section className="relative isolate flex min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-[#090706] text-white">
       <img
         src={heroImg}
         alt="Hardwood charcoal glowing in a bed of embers"
@@ -115,7 +115,7 @@ function Hero() {
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-6 pt-10 sm:px-6 md:pt-[7vh] lg:px-8">
         <div className="hero-rise">
-          <h1 className="font-headline text-[clamp(3.6rem,min(10vw,17vh),10rem)] font-extrabold uppercase leading-[0.9]">
+          <h1 className="font-headline text-[clamp(3.6rem,min(10vw,17vh),10rem)] font-extrabold uppercase leading-[1.02]">
             <span className="md:block">Graded hardwood </span>
             <span className="md:block">charcoal, direct </span>
             <span className="md:block">from source</span>

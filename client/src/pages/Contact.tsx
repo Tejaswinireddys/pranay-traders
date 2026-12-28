@@ -162,7 +162,7 @@ export default function Contact() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
           {/* DUAL-MODE RFQ FORM */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <div className="rounded-2xl border border-card-border bg-card p-6 sm:p-8">
               {/* MODE TOGGLE */}
               <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-background p-1.5">
@@ -504,7 +504,7 @@ export default function Contact() {
           </div>
 
           {/* CONTACT INFO */}
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <div className="space-y-4">
               <a
                 href={`tel:${BUSINESS.phoneRaw}`}
@@ -537,7 +537,7 @@ export default function Contact() {
                       BUSINESS.emailPrimary,
                       "Charcoal RFQ — Pranay Traders",
                     )}
-                    className="block truncate font-semibold text-foreground hover:text-primary"
+                    className="block font-semibold text-foreground [overflow-wrap:anywhere] hover:text-primary"
                   >
                     {BUSINESS.emailPrimary}
                   </a>
