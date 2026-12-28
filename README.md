@@ -63,7 +63,7 @@ Vercel serves the static files plus one function, `api/inquiries.ts`, which save
 
 The form posts to `api/inquiries.ts`, which passes each request to the Apps Script inside the enquiries Google Sheet. The script (`google/enquiries.gs`) saves a row, then emails `pranaytradersap@gmail.com`. If the email fails, the row stays and its "Emailed" column says so. If the row can't be saved, the form tells the buyer that nothing was sent and offers WhatsApp and email.
 
-Buyers who give an email get a short confirmation, at most one a day per address. The "Auto reply" column records whether it went out. When 50 or fewer of the day's emails are left, the confirmations stop so that enquiry emails to the trade desk keep going.
+Buyers who give an email get a short confirmation, at most one a day per address. The sheet's "Auto-reply" column records whether it went out, and without that column no confirmations are sent. When 50 or fewer of the day's emails are left, the confirmations stop so that enquiry emails to the trade desk keep going.
 
 Setup, signed in to Google as the account that should own the sheet:
 

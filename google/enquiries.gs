@@ -23,8 +23,8 @@ const FIELDS = [
 const EMAILED_COLUMN = HEADERS.indexOf("Emailed") + 1;
 const REF_COLUMN = HEADERS.indexOf("Ref") + 1;
 const REPEAT_WINDOW_MS = 60 * 60 * 1000;
-// Added after the last used column, so it sits clear of the tracking columns.
-const REPLY_HEADER = "Auto reply";
+// One of the tracking columns, found by its heading. Tracking.gs adds it.
+const REPLY_HEADER = "Auto-reply";
 const REPLY_GAP_MS = 24 * 60 * 60 * 1000;
 // Google allows a free account about 100 recipients a day. These are kept back
 // for the emails to us, which matter more than the replies to buyers.
@@ -183,11 +183,12 @@ function reply_(data, ref) {
     });
   } catch (error) {
     console.error("Automatic reply was not sent: " + error);
-    result = "NO - reply failed";
+    result = "NO - failed";
   }
   const sheet = enquirySheet_();
   const row = rowOf_(sheet, ref);
-  if (row > 1) sheet.getRange(row, replyColumn_(sheet)).setValue(result);
+  const column = replyColumn_(sheet);
+  if (row > 1 && column) sheet.getRange(row, column).setValue(result);
 }
 
 /** Decides under the lock, so two enquiries at once can't both write to one address. */
@@ -198,19 +199,19 @@ function claimReply_(email, ref) {
     const sheet = enquirySheet_();
     const column = replyColumn_(sheet);
     const row = rowOf_(sheet, ref);
-    if (row < 2) return "";
+    if (row < 2 || !column) return "";
     const cell = sheet.getRange(row, column);
     if (cell.getValue() !== "") return ""; // Already handled, so this is a repeat.
 
     let status = "Sending";
     if (!email) {
       status = "No email given";
-    } else if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+$/.test(email) || email === INBOX) {
-      status = "Not sent: address not usable";
+    } else if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+$/.test(email)) {
+      status = "Skipped: bad address";
     } else if (repliedRecently_(sheet, column, email)) {
-      status = "Not sent: replied within a day";
+      status = "Skipped: repeat";
     } else if (MailApp.getRemainingDailyQuota() <= REPLY_RESERVE) {
-      status = "Not sent: daily email limit near";
+      status = "Skipped: daily limit";
     }
     cell.setValue(status);
     SpreadsheetApp.flush();
@@ -229,13 +230,10 @@ function repliedRecently_(sheet, column, email) {
     Date.now() - new Date(row[0]).getTime() < REPLY_GAP_MS);
 }
 
+/** 0 when the heading is missing. Then no reply is sent, as it could not be recorded. */
 function replyColumn_(sheet) {
-  const last = sheet.getLastColumn();
-  const index = sheet.getRange(1, 1, 1, last).getValues()[0].indexOf(REPLY_HEADER);
-  if (index !== -1) return index + 1;
-  if (last >= sheet.getMaxColumns()) sheet.insertColumnsAfter(last, 1);
-  sheet.getRange(1, last + 1).setValue(REPLY_HEADER).setFontWeight("bold");
-  return last + 1;
+  const headings = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  return headings.indexOf(REPLY_HEADER) + 1;
 }
 
 /** A name safe to put in an email, or "" when it could carry a link or a message. */
