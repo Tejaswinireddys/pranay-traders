@@ -13,6 +13,8 @@
 
 const TAB_NAME = "Enquiries";
 const INBOX = "pranaytradersap@gmail.com";
+// The address buyers see. Cloudflare forwards it to INBOX.
+const PUBLIC_EMAIL = "contact@pranaytraders.com";
 const HEADERS = [
   "Received", "Order type", "Product", "Name / company", "Phone / WhatsApp",
   "Email", "Quantity", "Destination", "Details", "Emailed", "Ref",
@@ -184,7 +186,8 @@ function reply_(data, ref) {
     MailApp.sendEmail({
       to: email,
       name: "Pranay Traders",
-      replyTo: INBOX,
+      cc: PUBLIC_EMAIL,
+      replyTo: PUBLIC_EMAIL,
       subject: "We received your enquiry \u2013 Pranay Traders",
       body: [
         name ? "Hello " + name + "," : "Hello,",

@@ -89,6 +89,6 @@ Set `ADMIN_PASSWORD` before starting the server. Login is disabled when that var
 ## Contact
 
 - **Phone / WhatsApp:** +91 99486 82259
-- **Email:** pranaytradersap@gmail.com
+- **Email:** contact@pranaytraders.com (Cloudflare Email Routing forwards it to pranaytradersap@gmail.com)
 - **Location:** Andhra Pradesh, India
 - **LinkedIn / Instagram:** set `VITE_LINKEDIN_URL` and `VITE_INSTAGRAM_URL` (see `.env.example`). Icons stay hidden until those are set.
