@@ -1,7 +1,7 @@
 // Title and description for every public page. The build writes these into each
 // page's HTML, and the client applies them again when the visitor navigates.
 
-export const SITE_URL = "https://pranay-traders.vercel.app";
+export const SITE_URL = "https://pranaytraders.com";
 
 export interface PageMeta {
   title: string;
