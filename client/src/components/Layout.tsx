@@ -2,6 +2,7 @@ import { ReactNode, useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Logo } from "./Logo";
 import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
+import { GRADES } from "@/lib/grades";
 import { Button } from "@/components/ui/button";
 import {
   Menu,
@@ -25,6 +26,9 @@ const NAV = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
+
+const WHATSAPP_GREETING =
+  "Hello Pranay Traders, I would like to enquire about charcoal supply.";
 
 function useTheme() {
   const [dark, setDark] = useState(true);
@@ -88,17 +92,27 @@ function Navbar() {
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-          <Link href="/contact" className="hidden sm:block">
-            <Button
-              size="sm"
-              className="font-semibold"
-              data-testid="button-nav-quote"
-            >
+          <Button
+            asChild
+            size="sm"
+            className="hidden sm:inline-flex font-semibold"
+          >
+            <Link href="/contact" data-testid="button-nav-quote">
               Request Quote
-            </Button>
-          </Link>
+            </Link>
+          </Button>
+          <a
+            href={whatsappLink(WHATSAPP_GREETING)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            data-testid="button-whatsapp-header"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-[#25D366] hover-elevate lg:hidden"
+          >
+            <SiWhatsapp className="h-6 w-6" />
+          </a>
           <button
-            className="flex h-9 w-9 items-center justify-center rounded-md text-foreground lg:hidden hover-elevate"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-foreground lg:hidden hover-elevate"
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
             data-testid="button-menu-toggle"
@@ -123,11 +137,11 @@ function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact" className="mt-2">
-              <Button className="w-full font-semibold" data-testid="button-mobile-quote">
+            <Button asChild className="mt-2 w-full font-semibold">
+              <Link href="/contact" data-testid="button-mobile-quote">
                 Request Quote
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </nav>
         </div>
       )}
@@ -189,7 +203,7 @@ function Footer() {
             )}
             <a
               href={whatsappLink(
-                "Hello Pranay Traders, I would like to request a charcoal quote."
+                "Hello Pranay Traders, I would like to request a charcoal quote.",
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -226,26 +240,16 @@ function Footer() {
             Charcoal Grades
           </h4>
           <ul className="space-y-2.5 text-sm text-sidebar-foreground/75">
-            <li>
-              <Link href="/products#wood-charcoal" className="hover:text-primary">
-                Hardwood Lump Charcoal
-              </Link>
-            </li>
-            <li>
-              <Link href="/products#bbq-charcoal" className="hover:text-primary">
-                Restaurant &amp; BBQ Grade
-              </Link>
-            </li>
-            <li>
-              <Link href="/products#bulk-bags" className="hover:text-primary">
-                Wholesale &amp; OEM Bags
-              </Link>
-            </li>
-            <li>
-              <Link href="/products#industrial" className="hover:text-primary">
-                Industrial &amp; Export Bulk
-              </Link>
-            </li>
+            {Object.values(GRADES).map((grade) => (
+              <li key={grade.id}>
+                <Link
+                  href={`/products#${grade.id}`}
+                  className="hover:text-primary"
+                >
+                  {grade.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -256,7 +260,10 @@ function Footer() {
           <ul className="space-y-3 text-sm text-sidebar-foreground/75">
             <li className="flex items-start gap-2.5">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <a href={`tel:${BUSINESS.phoneRaw}`} className="hover:text-primary">
+              <a
+                href={`tel:${BUSINESS.phoneRaw}`}
+                className="hover:text-primary"
+              >
                 {BUSINESS.phoneDisplay}
               </a>
             </li>
@@ -265,7 +272,7 @@ function Footer() {
               <a
                 href={mailtoLink(
                   BUSINESS.emailPrimary,
-                  "Charcoal Inquiry — Pranay Traders"
+                  "Charcoal Inquiry — Pranay Traders",
                 )}
                 className="hover:text-primary"
               >
@@ -280,28 +287,31 @@ function Footer() {
         </div>
       </div>
 
-      {/* Extra bottom/right padding ensures the floating WhatsApp icon never overlaps footer text */}
+      {/* Right padding on desktop keeps the floating WhatsApp button off the footer text */}
       <div className="border-t border-sidebar-border">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-20 pt-5 text-xs text-sidebar-foreground/60 sm:flex-row sm:pb-6 sm:pl-6 sm:pr-24 lg:pl-8 lg:pr-24">
-          <p>© {new Date().getFullYear()} Pranay Traders. All rights reserved.</p>
-          <p>Domestic Bulk &amp; Global Charcoal Exports · Andhra Pradesh, India</p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-6 pt-5 text-xs text-sidebar-foreground/60 sm:flex-row sm:px-6 lg:pl-8 lg:pr-24">
+          <p>
+            © {new Date().getFullYear()} Pranay Traders. All rights reserved.
+          </p>
+          <p>
+            Domestic Bulk &amp; Global Charcoal Exports · Andhra Pradesh, India
+          </p>
         </div>
       </div>
     </footer>
   );
 }
 
+/** Desktop only. Smaller screens get the header button, which covers nothing. */
 function WhatsAppFloat() {
   return (
     <a
-      href={whatsappLink(
-        "Hello Pranay Traders, I would like to enquire about charcoal supply."
-      )}
+      href={whatsappLink(WHATSAPP_GREETING)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       data-testid="button-whatsapp-float"
-      className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition-transform hover:scale-105"
+      className="fixed bottom-5 right-5 z-50 hidden rounded-full bg-[#25D366] p-3.5 text-white shadow-lg transition-transform hover:scale-105 lg:block"
     >
       <SiWhatsapp className="h-6 w-6" />
     </a>

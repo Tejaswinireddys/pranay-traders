@@ -6,6 +6,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { insertInquirySchema, type InsertInquiry } from "@shared/schema";
 import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
+import { GRADES } from "@/lib/grades";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -29,11 +30,11 @@ import {
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 
-const PRODUCT_GRADES = [
-  "Hardwood Lump Charcoal",
-  "Export & Cylindrical Hardwood Grade",
-  "Restaurant & BBQ Charcoal",
-  "Wholesale & OEM Bulk Bags",
+const PRODUCT_GRADES: string[] = [
+  GRADES.lump.name,
+  GRADES.export.name,
+  GRADES.bbq.name,
+  GRADES.bags.name,
   "Custom / Mixed Requirement",
 ];
 
@@ -70,7 +71,7 @@ export default function Contact() {
     if (paramMode === "export" || paramMode === "domestic") {
       setMode(paramMode);
     }
-    if (paramProduct) {
+    if (paramProduct && PRODUCT_GRADES.includes(paramProduct)) {
       setProductGrade(paramProduct);
     }
     if (paramQty) {
@@ -158,7 +159,10 @@ export default function Contact() {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Truck className="h-4 w-4" /> Domestic (India)
+                  <Truck className="h-4 w-4 shrink-0" />
+                  <span>
+                    Domestic<span className="hidden sm:inline"> (India)</span>
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -170,7 +174,11 @@ export default function Contact() {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Ship className="h-4 w-4" /> International Export
+                  <Ship className="h-4 w-4 shrink-0" />
+                  <span>
+                    <span className="hidden sm:inline">International </span>
+                    Export
+                  </span>
                 </button>
               </div>
 
@@ -259,7 +267,7 @@ export default function Contact() {
                             <Input
                               placeholder={
                                 mode === "export"
-                                  ? "+971 / +44 / +1 (with country code)"
+                                  ? "With country code, e.g. +971"
                                   : "+91 98XXX XXXXX"
                               }
                               data-testid="input-phone"
@@ -309,7 +317,7 @@ export default function Contact() {
                               placeholder={
                                 mode === "export"
                                   ? "e.g. 1x 20ft, 2x 40ft HC, 25 MT"
-                                  : "e.g. 500 kg, 10 Tons, Full Truckload"
+                                  : "e.g. 500 kg, 10 Tons"
                               }
                               data-testid="input-quantity"
                               {...field}
@@ -336,7 +344,7 @@ export default function Contact() {
                           <Input
                             placeholder={
                               mode === "export"
-                                ? "e.g. Jebel Ali (UAE), Rotterdam (NL)"
+                                ? "e.g. Jebel Ali, UAE"
                                 : "e.g. Hyderabad, Telangana"
                             }
                             data-testid="input-location"
@@ -378,33 +386,34 @@ export default function Contact() {
                         Send your formatted RFQ directly with one click:
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2.5">
-                        <a
-                          href={whatsappLink(
-                            `Hello Pranay Traders, here is my charcoal RFQ:\n\n${fallbackSummary}`
-                          )}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <Button asChild size="sm" className="font-semibold">
+                          <a
+                            href={whatsappLink(
+                              `Hello Pranay Traders, here is my charcoal RFQ:\n\n${fallbackSummary}`,
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <SiWhatsapp className="mr-1.5 h-4 w-4" /> Send on
+                            WhatsApp
+                          </a>
+                        </Button>
+                        <Button
+                          asChild
+                          size="sm"
+                          variant="outline"
+                          className="font-semibold"
                         >
-                          <Button type="button" size="sm" className="font-semibold">
-                            <SiWhatsapp className="mr-1.5 h-4 w-4" /> Send on WhatsApp
-                          </Button>
-                        </a>
-                        <a
-                          href={mailtoLink(
-                            BUSINESS.emailPrimary,
-                            `Charcoal RFQ (${mode === "export" ? "Export" : "Domestic"}) — ${productGrade}`,
-                            fallbackSummary
-                          )}
-                        >
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            className="font-semibold"
+                          <a
+                            href={mailtoLink(
+                              BUSINESS.emailPrimary,
+                              `Charcoal RFQ (${mode === "export" ? "Export" : "Domestic"}) — ${productGrade}`,
+                              fallbackSummary,
+                            )}
                           >
                             <Mail className="mr-1.5 h-4 w-4" /> Send via Email
-                          </Button>
-                        </a>
+                          </a>
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -419,23 +428,23 @@ export default function Contact() {
                     >
                       {mutation.isPending ? "Submitting..." : "Submit RFQ"}
                     </Button>
-                    <a
-                      href={whatsappLink(
-                        `Hello Pranay Traders, I would like a ${mode === "export" ? "container export" : "domestic bulk"} quote for ${productGrade}.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="font-semibold"
                     >
-                      <Button
-                        type="button"
-                        size="lg"
-                        variant="outline"
-                        className="font-semibold"
+                      <a
+                        href={whatsappLink(
+                          `Hello Pranay Traders, I would like a ${mode === "export" ? "container export" : "domestic bulk"} quote for ${productGrade}.`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         data-testid="button-contact-whatsapp"
                       >
                         <SiWhatsapp className="mr-2 h-4 w-4" /> Chat on WhatsApp
-                      </Button>
-                    </a>
+                      </a>
+                    </Button>
                   </div>
                 </form>
               </Form>
@@ -474,7 +483,7 @@ export default function Contact() {
                   <a
                     href={mailtoLink(
                       BUSINESS.emailPrimary,
-                      "Charcoal RFQ — Pranay Traders"
+                      "Charcoal RFQ — Pranay Traders",
                     )}
                     className="block truncate font-semibold text-foreground hover:text-primary"
                   >
@@ -500,38 +509,39 @@ export default function Contact() {
                 </div>
               </div>
 
-              {BUSINESS.showSocials && (BUSINESS.linkedin || BUSINESS.instagram) && (
-                <div className="rounded-xl border border-card-border bg-card p-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Follow Us
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-3">
-                    {BUSINESS.linkedin && (
-                      <a
-                        href={BUSINESS.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
-                        data-testid="link-contact-linkedin"
-                      >
-                        <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
-                      </a>
-                    )}
-                    {BUSINESS.instagram && (
-                      <a
-                        href={BUSINESS.instagram}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
-                        data-testid="link-contact-instagram"
-                      >
-                        <Instagram className="h-4 w-4 text-primary" />{" "}
-                        {BUSINESS.instagramHandle || "Instagram"}
-                      </a>
-                    )}
+              {BUSINESS.showSocials &&
+                (BUSINESS.linkedin || BUSINESS.instagram) && (
+                  <div className="rounded-xl border border-card-border bg-card p-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                      Follow Us
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      {BUSINESS.linkedin && (
+                        <a
+                          href={BUSINESS.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
+                          data-testid="link-contact-linkedin"
+                        >
+                          <Linkedin className="h-4 w-4 text-primary" /> LinkedIn
+                        </a>
+                      )}
+                      {BUSINESS.instagram && (
+                        <a
+                          href={BUSINESS.instagram}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground hover-elevate"
+                          data-testid="link-contact-instagram"
+                        >
+                          <Instagram className="h-4 w-4 text-primary" />{" "}
+                          {BUSINESS.instagramHandle || "Instagram"}
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
               <div className="rounded-xl border border-primary/30 bg-primary/10 p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold text-foreground">

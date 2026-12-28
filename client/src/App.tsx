@@ -1,4 +1,5 @@
 import { Switch, Route, Router, useLocation } from "wouter";
+import { useLocationProperty } from "wouter/use-browser-location";
 import { useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -6,6 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AdminProvider } from "@/lib/admin";
 import { Layout } from "@/components/Layout";
+import { NOT_FOUND, PAGES } from "@shared/pages";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Products from "@/pages/Products";
@@ -16,10 +18,26 @@ import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 
-function ScrollToTop() {
+/** Starts each page at the top, or at the section named in the link. */
+function ScrollToTarget() {
+  const [location] = useLocation();
+  const hash = useLocationProperty(() => window.location.hash);
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "auto" });
+  }, [location, hash]);
+  return null;
+}
+
+function PageTitle() {
   const [location] = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    const meta = PAGES[location] ?? NOT_FOUND;
+    document.title = meta.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", meta.description);
   }, [location]);
   return null;
 }
@@ -27,7 +45,8 @@ function ScrollToTop() {
 function AppRouter() {
   return (
     <Layout>
-      <ScrollToTop />
+      <ScrollToTarget />
+      <PageTitle />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />

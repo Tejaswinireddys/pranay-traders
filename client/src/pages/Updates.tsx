@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { HAS_API } from "@/lib/api";
 import { Megaphone, X } from "lucide-react";
 
 const CATEGORIES = [
@@ -28,6 +29,7 @@ export default function Updates() {
   const { data, isLoading } = useQuery<Post[]>({
     queryKey: ["/api/posts"],
     retry: false,
+    enabled: HAS_API,
   });
   const [filter, setFilter] = useState("All");
   const [lightbox, setLightbox] = useState<string | null>(null);
@@ -88,11 +90,9 @@ export default function Updates() {
                 ? "Contact our trading desk directly for current ready stock, batch photos, and immediate dispatch schedules."
                 : `No posts in "${filter}" yet. Try another category or reach out directly for current stock.`}
             </p>
-            <Link href="/contact" className="mt-5">
-              <Button size="sm" className="font-semibold">
-                Check Current Stock
-              </Button>
-            </Link>
+            <Button asChild size="sm" className="mt-5 font-semibold">
+              <Link href="/contact">Check Current Stock</Link>
+            </Button>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -117,7 +117,10 @@ export default function Updates() {
                 )}
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center justify-between">
-                    <Badge variant="secondary" className="text-xs font-semibold">
+                    <Badge
+                      variant="secondary"
+                      className="text-xs font-semibold"
+                    >
                       {post.category}
                     </Badge>
                     <span className="text-xs text-muted-foreground">

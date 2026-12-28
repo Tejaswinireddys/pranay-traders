@@ -49,6 +49,12 @@ cd client/public/media
 ffmpeg -i charcoal-inspection-clip.mp4 -vf "fps=6,scale=478:850" -c:v libwebp -quality 62 sack/%03d.webp
 ```
 
+## Page titles and static hosting
+
+`shared/pages.ts` holds each page's title and description. The build writes one HTML file per page from it, plus a `404.html`. Add new pages there as well as in `client/src/App.tsx`.
+
+Vercel serves the static files only: the Express server, its `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel and saved inquiries need the Express server.
+
 ## Admin Access
 
 Set `ADMIN_PASSWORD` before starting the server. Login is disabled when that variable is unset. Do not commit the password. See `.env.example`.

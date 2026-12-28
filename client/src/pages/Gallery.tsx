@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { GalleryItem } from "@shared/schema";
+import { HAS_API } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import galWarehouse from "@/assets/gal_warehouse.jpg";
@@ -44,10 +45,30 @@ const DEFAULTS = [
   },
 ];
 
+/** Pulses until the photo has loaded, then fades it in. */
+function TileImage({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <>
+      {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
+      <img
+        src={src}
+        alt={alt}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={`relative h-full w-full object-cover transition duration-500 group-hover:scale-105 ${
+          loaded ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </>
+  );
+}
+
 export default function Gallery() {
   const { data, isLoading } = useQuery<GalleryItem[]>({
     queryKey: ["/api/gallery"],
     retry: false,
+    enabled: HAS_API,
   });
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -69,7 +90,7 @@ export default function Gallery() {
         setLightboxIdx((i) => (i === null ? null : (i + 1) % items.length));
       if (e.key === "ArrowLeft")
         setLightboxIdx((i) =>
-          i === null ? null : (i - 1 + items.length) % items.length
+          i === null ? null : (i - 1 + items.length) % items.length,
         );
     };
     window.addEventListener("keydown", onKeyDown);
@@ -111,11 +132,9 @@ export default function Gallery() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-card-border bg-muted/20 text-left hover-elevate"
                 data-testid={`gallery-item-${i}`}
               >
-                <img
+                <TileImage
                   src={item.img}
                   alt={item.caption || "Charcoal gallery image"}
-                  loading={i < 3 ? "eager" : "lazy"}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4 pt-12">
                   {item.category && (
@@ -184,7 +203,9 @@ export default function Gallery() {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  setLightboxIdx((lightboxIdx - 1 + items.length) % items.length);
+                  setLightboxIdx(
+                    (lightboxIdx - 1 + items.length) % items.length,
+                  );
                 }}
                 className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
                 aria-label="Previous image"

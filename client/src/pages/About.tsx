@@ -46,7 +46,8 @@ export default function About() {
             About Pranay Traders
           </span>
           <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Direct hardwood charcoal trading from Andhra Pradesh to global markets
+            Direct hardwood charcoal trading from Andhra Pradesh to global
+            markets
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             We bridge regional hardwood charcoal production with serious
@@ -78,25 +79,20 @@ export default function About() {
               </p>
               <p>
                 Whether you are ordering a domestic full truckload or planning a
-                recurring 20ft or 40ft container schedule, you deal directly with
-                our trading desk for transparent pricing, live stock inspection
-                updates, and complete documentation.
+                recurring 20ft or 40ft container schedule, you deal directly
+                with our trading desk for transparent pricing, live stock
+                inspection updates, and complete documentation.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products">
-                <Button
-                  className="font-semibold"
-                  data-testid="button-about-products"
-                >
+              <Button asChild className="font-semibold">
+                <Link href="/products" data-testid="button-about-products">
                   View Specifications <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/exports">
-                <Button variant="outline" className="font-semibold">
-                  Exports &amp; Logistics
-                </Button>
-              </Link>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="font-semibold">
+                <Link href="/exports">Exports &amp; Logistics</Link>
+              </Button>
             </div>
           </div>
 

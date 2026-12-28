@@ -51,7 +51,7 @@ export function Logo({
           >
             {BUSINESS.name}
           </span>
-          <span className="mt-0.5 block text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-primary">
+          <span className="mt-0.5 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
             Wood Charcoal Trading
           </span>
         </div>

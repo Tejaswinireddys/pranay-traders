@@ -6,6 +6,7 @@ import { BurnStage } from "@/components/motion/BurnStage";
 import { SackPour } from "@/components/motion/SackPour";
 import { useReducedMotion } from "@/components/motion/scroll";
 import { BUSINESS, whatsappLink } from "@/lib/business";
+import { GRADES } from "@/lib/grades";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import heroImg from "@/assets/hero.jpg";
@@ -20,26 +21,26 @@ import galTruck from "@/assets/gal_truck.jpg";
 
 const PRODUCTS = [
   {
-    id: "wood-charcoal",
-    title: "Hardwood Lump Charcoal",
+    id: GRADES.lump.id,
+    title: GRADES.lump.name,
     desc: "Dense natural hardwood lump charcoal with strong carbonization, steady heat output, and low ash residue.",
     img: prodWood,
   },
   {
-    id: "industrial",
-    title: "Export & Cylindrical Grade",
+    id: GRADES.export.id,
+    title: GRADES.export.name,
     desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for overseas importers and bulk contracts.",
     img: prodIndustrial,
   },
   {
-    id: "bbq-charcoal",
-    title: "Restaurant & BBQ Grade",
+    id: GRADES.bbq.id,
+    title: GRADES.bbq.name,
     desc: "Long-burning, low-spark charcoal graded for tandoor kitchens, steakhouses, hotels, and commercial grills.",
     img: prodBbq,
   },
   {
-    id: "bulk-bags",
-    title: "Wholesale & OEM Bags",
+    id: GRADES.bags.id,
+    title: GRADES.bags.name,
     desc: "Packed in heavy-duty PP woven, jute, or Kraft paper bags in 5 kg to 50 kg weights with private-label options.",
     img: prodBulk,
   },
@@ -82,7 +83,7 @@ const STEPS = [
 const WHY = [
   {
     title: "Batch-level grading",
-    desc: "Every dispatch is inspected for lump size, moisture, and fines before loading leaves the yard.",
+    desc: "Every dispatch is inspected for lump size, moisture, and fines before the load leaves the yard.",
   },
   {
     title: "Domestic and port logistics",
@@ -124,21 +125,21 @@ function Hero() {
             and hospitality buyers, and for 20ft and 40ft container importers.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/contact">
-              <Button size="lg" className="font-semibold" data-testid="button-hero-quote">
+            <Button asChild size="lg" className="font-semibold">
+              <Link href="/contact" data-testid="button-hero-quote">
                 Request a quote <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/products">
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white/40 bg-black/30 font-semibold text-white"
-                data-testid="button-hero-products"
-              >
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-black/30 font-semibold text-white"
+            >
+              <Link href="/products" data-testid="button-hero-products">
                 See the grades
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
 
@@ -155,11 +156,17 @@ function Hero() {
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Play background motion" : "Pause background motion"}
+              aria-label={
+                paused ? "Play background motion" : "Pause background motion"
+              }
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/30 bg-black/40 text-white hover:bg-black/70"
               data-testid="button-hero-motion"
             >
-              {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              {paused ? (
+                <Play className="h-4 w-4" />
+              ) : (
+                <Pause className="h-4 w-4" />
+              )}
             </button>
           )}
         </div>
@@ -191,11 +198,11 @@ export default function Home() {
           <h2 className="max-w-2xl font-headline text-6xl font-extrabold uppercase leading-[0.9] sm:text-8xl">
             Pick your grade
           </h2>
-          <Link href="/products">
-            <Button variant="outline" className="font-semibold" data-testid="button-view-all-products">
+          <Button asChild variant="outline" className="font-semibold">
+            <Link href="/products" data-testid="button-view-all-products">
               Full specifications <ArrowRight className="ml-1.5 h-4 w-4" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
         <div className="mt-10 flex flex-col gap-3 lg:h-[34rem] lg:flex-row">
           {PRODUCTS.map((p) => (
@@ -213,8 +220,12 @@ export default function Home() {
               />
               <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-black/10" />
               <span className="block p-5 lg:w-72">
-                <span className="block font-display text-xl font-bold leading-tight">{p.title}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-white/85">{p.desc}</span>
+                <span className="block font-display text-xl font-bold leading-tight">
+                  {p.title}
+                </span>
+                <span className="mt-2 block text-sm leading-relaxed text-white/85">
+                  {p.desc}
+                </span>
               </span>
             </Link>
           ))}
@@ -233,11 +244,11 @@ export default function Home() {
               hotels, restaurants, tandoor kitchens, and industrial buyers, with
               GST invoicing and weighbridge verification.
             </p>
-            <Link href="/contact?mode=domestic" className="mt-7 inline-block">
-              <Button variant="outline" className="font-semibold">
+            <Button asChild variant="outline" className="mt-7 font-semibold">
+              <Link href="/contact?mode=domestic">
                 Domestic inquiry <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
           <div className="py-14 lg:py-20 lg:pl-14">
             <h2 className="font-headline text-5xl font-extrabold uppercase leading-[0.92] sm:text-7xl">
@@ -252,11 +263,11 @@ export default function Home() {
                 <li key={port}>{port}</li>
               ))}
             </ul>
-            <Link href="/exports" className="mt-7 inline-block">
-              <Button variant="outline" className="font-semibold">
+            <Button asChild variant="outline" className="mt-7 font-semibold">
+              <Link href="/exports">
                 Exports and logistics <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -268,9 +279,16 @@ export default function Home() {
         </h2>
         <dl className="divide-y divide-border border-y border-border">
           {WHY.map((w) => (
-            <div key={w.title} className="grid gap-1.5 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
-              <dt className="font-display text-lg font-bold leading-snug">{w.title}</dt>
-              <dd className="leading-relaxed text-muted-foreground">{w.desc}</dd>
+            <div
+              key={w.title}
+              className="grid gap-1.5 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6"
+            >
+              <dt className="font-display text-lg font-bold leading-snug">
+                {w.title}
+              </dt>
+              <dd className="leading-relaxed text-muted-foreground">
+                {w.desc}
+              </dd>
             </div>
           ))}
         </dl>
@@ -294,25 +312,28 @@ export default function Home() {
             sample stock inspection video.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact">
-              <Button size="lg" className="font-semibold" data-testid="button-cta-quote">
+            <Button asChild size="lg" className="font-semibold">
+              <Link href="/contact" data-testid="button-cta-quote">
                 Request a quote
-              </Button>
-            </Link>
-            <a
-              href={whatsappLink("Hello Pranay Traders, I would like a charcoal quote.")}
-              target="_blank"
-              rel="noopener noreferrer"
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-black/30 font-semibold text-white"
             >
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white/40 bg-black/30 font-semibold text-white"
+              <a
+                href={whatsappLink(
+                  "Hello Pranay Traders, I would like a charcoal quote.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="button-cta-whatsapp"
               >
                 <SiWhatsapp className="mr-2 h-4 w-4" /> WhatsApp us
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
         </div>
       </section>

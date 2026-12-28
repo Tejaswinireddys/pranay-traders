@@ -36,7 +36,7 @@ const TRADE_TERMS = [
   {
     title: "Packaging & OEM Branding",
     detail:
-      "Heavy-duty PP woven sacks, laminated moisture-barrier bags, or Kraft paper bags in 5 kg, 10 kg, 20 kg, and 25 kg sizes with custom private-label printing.",
+      "Heavy-duty PP woven sacks, laminated moisture-barrier bags, or Kraft paper bags in 5 kg, 10 kg, 20 kg, 25 kg, and 50 kg sizes with custom private-label printing.",
   },
   {
     title: "Payment & Contracts",
@@ -78,7 +78,8 @@ export default function Exports() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Direct dispatch from our Andhra Pradesh sourcing network to
               wholesalers, hotel chains, tandoor kitchens, and industrial plants
-              across Telangana, Tamil Nadu, Karnataka, Maharashtra, and pan-India.
+              pan-India, including Telangana, Tamil Nadu, Karnataka, and
+              Maharashtra.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-foreground">
               <li className="flex items-start gap-2.5">
@@ -95,11 +96,15 @@ export default function Exports() {
               </li>
             </ul>
             <div className="mt-7">
-              <Link href="/contact?mode=domestic">
-                <Button className="font-semibold" data-testid="button-exports-domestic-rfq">
-                  Request Domestic Quote <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </Link>
+              <Button asChild className="font-semibold">
+                <Link
+                  href="/contact?mode=domestic"
+                  data-testid="button-exports-domestic-rfq"
+                >
+                  Request Domestic Quote{" "}
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
             </div>
           </div>
 
@@ -118,11 +123,13 @@ export default function Exports() {
             <ul className="mt-6 space-y-3 text-sm text-foreground">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                20ft &amp; 40ft HC container loading (loose-stacked or palletized)
+                20ft &amp; 40ft HC container loading (loose-stacked or
+                palletized)
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                Low-dust multi-stage screening &amp; pre-stuffing moisture checks
+                Low-dust multi-stage screening &amp; pre-stuffing moisture
+                checks
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -130,11 +137,14 @@ export default function Exports() {
               </li>
             </ul>
             <div className="mt-7">
-              <Link href="/contact?mode=export">
-                <Button className="font-semibold" data-testid="button-exports-global-rfq">
+              <Button asChild className="font-semibold">
+                <Link
+                  href="/contact?mode=export"
+                  data-testid="button-exports-global-rfq"
+                >
                   Request Export Quote <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -237,26 +247,25 @@ export default function Exports() {
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/contact?mode=export">
-                <Button size="lg" className="font-semibold">
-                  Open RFQ Form
-                </Button>
-              </Link>
-              <a
-                href={whatsappLink(
-                  "Hello Pranay Traders, I would like an export / bulk charcoal quote."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Button asChild size="lg" className="font-semibold">
+                <Link href="/contact?mode=export">Open RFQ Form</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-sidebar-foreground/30 font-semibold text-sidebar-foreground"
               >
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-sidebar-foreground/30 font-semibold text-sidebar-foreground"
+                <a
+                  href={whatsappLink(
+                    "Hello Pranay Traders, I would like an export / bulk charcoal quote.",
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <SiWhatsapp className="mr-2 h-4 w-4" /> WhatsApp Trade Desk
-                </Button>
-              </a>
+                </a>
+              </Button>
             </div>
           </div>
         </div>

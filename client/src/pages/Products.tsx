@@ -1,7 +1,15 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/business";
-import { Flame, Boxes, Utensils, Factory, Check, ArrowRight } from "lucide-react";
+import { GRADES } from "@/lib/grades";
+import {
+  Flame,
+  Boxes,
+  Utensils,
+  Factory,
+  Check,
+  ArrowRight,
+} from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import prodWood from "@/assets/prod_wood.jpg";
 import prodBulk from "@/assets/prod_bulk.jpg";
@@ -10,16 +18,25 @@ import prodIndustrial from "@/assets/prod_industrial.jpg";
 
 const PRODUCTS = [
   {
-    id: "wood-charcoal",
+    id: GRADES.lump.id,
     icon: Flame,
-    title: "Hardwood Lump Charcoal",
+    title: GRADES.lump.name,
     img: prodWood,
     desc: "Natural dense hardwood lump charcoal produced with zero chemical binders or additives. Screened for clean fracture, reliable ignition, and sustained heat.",
     specs: [
-      { label: "Raw Material", value: "100% Natural Hardwood (Andhra Pradesh origin)" },
-      { label: "Burn Profile", value: "High heat output, low ash, minimal smoke" },
+      {
+        label: "Raw Material",
+        value: "100% Natural Hardwood (Andhra Pradesh origin)",
+      },
+      {
+        label: "Burn Profile",
+        value: "High heat output, low ash, minimal smoke",
+      },
       { label: "Grading", value: "Screened lump sizes, low dust tolerance" },
-      { label: "Lab Report", value: "Batch proximate analysis available on request" },
+      {
+        label: "Lab Report",
+        value: "Batch proximate analysis available on request",
+      },
     ],
     features: [
       "100% natural hardwood, no chemicals",
@@ -30,16 +47,28 @@ const PRODUCTS = [
     quantities: ["5 kg", "10 kg", "25 kg", "1 Ton", "20ft Container"],
   },
   {
-    id: "industrial",
+    id: GRADES.export.id,
     icon: Factory,
-    title: "Export & Cylindrical Hardwood Grade",
+    title: GRADES.export.name,
     img: prodIndustrial,
     desc: "Thick, high-density cylindrical hardwood charcoal logs built for international container importers, metallurgical/industrial applications, and high-volume contracts.",
     specs: [
-      { label: "Piece Structure", value: "Large, dense cylindrical hardwood logs" },
-      { label: "Quality Indicator", value: "Crisp metallic ring, complete carbonization" },
-      { label: "Container Loads", value: "20ft & 40ft HC (loose-stacked or palletized)" },
-      { label: "Inspection", value: "SGS / Intertek pre-shipment inspection supported" },
+      {
+        label: "Piece Structure",
+        value: "Large, dense cylindrical hardwood logs",
+      },
+      {
+        label: "Quality Indicator",
+        value: "Crisp metallic ring, complete carbonization",
+      },
+      {
+        label: "Container Loads",
+        value: "20ft & 40ft HC (loose-stacked or palletized)",
+      },
+      {
+        label: "Inspection",
+        value: "SGS / Intertek pre-shipment inspection supported",
+      },
     ],
     features: [
       "Consistent batch density across shipments",
@@ -47,18 +76,32 @@ const PRODUCTS = [
       "FOB / CIF export documentation ready",
       "Scheduled monthly contract supply",
     ],
-    quantities: ["10 Tons", "20ft Container", "40ft HC Container", "Monthly Contract"],
+    quantities: [
+      "10 Tons",
+      "20ft Container",
+      "40ft HC Container",
+      "Monthly Contract",
+    ],
   },
   {
-    id: "bbq-charcoal",
+    id: GRADES.bbq.id,
     icon: Utensils,
-    title: "Restaurant & BBQ Charcoal",
+    title: GRADES.bbq.name,
     img: prodBbq,
     desc: "Uniform, long-burning hardwood coals selected for hotels, tandoor kitchens, steakhouses, and commercial barbecue distributors requiring steady service heat.",
     specs: [
-      { label: "Target Use", value: "Tandoor ovens, open grills, hotels & BBQ retail" },
-      { label: "Performance", value: "Steady ember bed, low sparking, neutral aroma" },
-      { label: "Packaging", value: "10 kg / 20 kg / 25 kg Kraft or PP woven bags" },
+      {
+        label: "Target Use",
+        value: "Tandoor ovens, open grills, hotels & BBQ retail",
+      },
+      {
+        label: "Performance",
+        value: "Steady ember bed, low sparking, neutral aroma",
+      },
+      {
+        label: "Packaging",
+        value: "10 kg / 20 kg / 25 kg Kraft or PP woven bags",
+      },
       { label: "OEM Option", value: "Custom distributor branding available" },
     ],
     features: [
@@ -70,16 +113,28 @@ const PRODUCTS = [
     quantities: ["10 kg", "25 kg", "1 Ton", "Monthly Supply"],
   },
   {
-    id: "bulk-bags",
+    id: GRADES.bags.id,
     icon: Boxes,
-    title: "Wholesale & OEM Bulk Bags",
+    title: GRADES.bags.name,
     img: prodBulk,
     desc: "Charcoal packed to specification in sturdy woven polypropylene, jute, or laminated Kraft sacks for regional wholesalers, retail chains, and overseas private-label buyers.",
     specs: [
-      { label: "Bag Options", value: "PP woven, jute sacks, Kraft paper, or jumbo bags" },
-      { label: "Weight Control", value: "Calibrated scale fill & weighbridge verification" },
-      { label: "Domestic Dispatch", value: "Full Truckload (FTL) across India" },
-      { label: "Private Label", value: "Custom stencil or printed OEM bags on bulk orders" },
+      {
+        label: "Bag Options",
+        value: "PP woven, jute sacks, Kraft paper, or jumbo bags",
+      },
+      {
+        label: "Weight Control",
+        value: "Calibrated scale fill & weighbridge verification",
+      },
+      {
+        label: "Domestic Dispatch",
+        value: "Full Truckload (FTL) across India",
+      },
+      {
+        label: "Private Label",
+        value: "Custom stencil or printed OEM bags on bulk orders",
+      },
     ],
     features: [
       "Woven, jute, or Kraft sack packing",
@@ -116,7 +171,7 @@ export default function Products() {
           <section
             key={p.id}
             id={p.id}
-            className="grid items-start gap-10 lg:grid-cols-2"
+            className="grid scroll-mt-24 items-start gap-10 lg:grid-cols-2"
             data-testid={`section-product-${p.id}`}
           >
             <div className={i % 2 === 1 ? "lg:order-2" : ""}>
@@ -172,7 +227,10 @@ export default function Products() {
 
               <div className="mt-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Quick-Select Volume (Opens Pre-Filled Quote)
+                  Quick-select volume
+                </p>
+                <p className="mt-0.5 text-sm text-muted-foreground">
+                  Opens a pre-filled quote
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {p.quantities.map((q) => {
@@ -192,31 +250,26 @@ export default function Products() {
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href={`/contact?product=${encodeURIComponent(p.title)}`}
-                >
-                  <Button
-                    className="font-semibold"
+                <Button asChild className="font-semibold">
+                  <Link
+                    href={`/contact?product=${encodeURIComponent(p.title)}`}
                     data-testid={`button-inquire-${p.id}`}
                   >
                     Request Quote <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Button>
-                </Link>
-                <a
-                  href={whatsappLink(
-                    `Hello Pranay Traders, I am interested in ${p.title}. Please share current pricing and availability.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button
-                    variant="outline"
-                    className="font-semibold"
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="font-semibold">
+                  <a
+                    href={whatsappLink(
+                      `Hello Pranay Traders, I am interested in ${p.title}. Please share current pricing and availability.`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     data-testid={`button-whatsapp-${p.id}`}
                   >
                     <SiWhatsapp className="mr-2 h-4 w-4" /> WhatsApp
-                  </Button>
-                </a>
+                  </a>
+                </Button>
               </div>
             </div>
           </section>
@@ -234,20 +287,19 @@ export default function Products() {
             tailored quotation.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/contact">
-              <Button
-                size="lg"
-                className="font-semibold"
-                data-testid="button-products-quote"
-              >
+            <Button asChild size="lg" className="font-semibold">
+              <Link href="/contact" data-testid="button-products-quote">
                 Open RFQ Form
-              </Button>
-            </Link>
-            <Link href="/exports">
-              <Button size="lg" variant="outline" className="font-semibold">
-                View Export Logistics
-              </Button>
-            </Link>
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="font-semibold"
+            >
+              <Link href="/exports">View Export Logistics</Link>
+            </Button>
           </div>
         </div>
       </section>
