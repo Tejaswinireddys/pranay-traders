@@ -67,7 +67,7 @@ const STEPS = [
   },
   {
     title: "Weighed and loaded",
-    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks or containers.",
+    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks or containers. The truck varies from load to load.",
     img: PHOTOS.galTruck,
     alt: "Workers loading charcoal sacks onto a truck",
   },
