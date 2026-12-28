@@ -76,6 +76,8 @@ Setup, signed in to Google as the account that should own the sheet:
 3. Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone".
 4. In Vercel or Cloudflare, set `INQUIRY_SCRIPT_URL` (the web app URL ending in `/exec`) and `INQUIRY_SCRIPT_SECRET`, then redeploy.
 
+A new row also gets "New" under "Status" and "Website" under "Source", if the sheet has those columns. Later repeats never change them.
+
 The "Something else" tab of the form sends messages that are not quote requests. Their "Order type" is the topic (Question, Existing order, Supplier or service offer, Job, Something else) and the product, quantity and destination stay blank.
 
 Do not rename the "Enquiries" tab or move its columns. Extra columns to the right are fine. To replace the secret, delete `SECRET` under Project Settings > Script Properties, run `setup` again, and update the host.

@@ -25,6 +25,8 @@ const REF_COLUMN = HEADERS.indexOf("Ref") + 1;
 const REPEAT_WINDOW_MS = 60 * 60 * 1000;
 // One of the tracking columns, found by its heading. Tracking.gs adds it.
 const REPLY_HEADER = "Auto-reply";
+// More tracking columns, filled in once when a new row is saved.
+const NEW_ROW_VALUES = { "Status": "New", "Source": "Website" };
 const REPLY_GAP_MS = 24 * 60 * 60 * 1000;
 // Google allows a free account about 100 recipients a day. These are kept back
 // for the emails to us, which matter more than the replies to buyers.
@@ -121,10 +123,25 @@ function save_(data) {
       range.clearContent();
       throw new Error("a value was read as a formula");
     }
+    startTracking_(sheet, range);
     return { ref, emailed: false, url };
   } finally {
     lock.releaseLock();
   }
+}
+
+/** The enquiry is already saved, so nothing that goes wrong here may stop it. */
+function startTracking_(sheet, range) {
+  Object.keys(NEW_ROW_VALUES).forEach((heading) => {
+    try {
+      const column = columnOf_(sheet, heading);
+      if (!column) return;
+      range.offset(0, column - 1, 1, 1).setValue(NEW_ROW_VALUES[heading]);
+      SpreadsheetApp.flush(); // Makes a refused value fail here, not later.
+    } catch (error) {
+      console.error(heading + " was not filled in: " + error);
+    }
+  });
 }
 
 function findRepeat_(sheet, digest) {
@@ -187,7 +204,7 @@ function reply_(data, ref) {
   }
   const sheet = enquirySheet_();
   const row = rowOf_(sheet, ref);
-  const column = replyColumn_(sheet);
+  const column = columnOf_(sheet, REPLY_HEADER);
   if (row > 1 && column) sheet.getRange(row, column).setValue(result);
 }
 
@@ -197,8 +214,9 @@ function claimReply_(email, ref) {
   lock.waitLock(5000);
   try {
     const sheet = enquirySheet_();
-    const column = replyColumn_(sheet);
+    const column = columnOf_(sheet, REPLY_HEADER);
     const row = rowOf_(sheet, ref);
+    // Without the column no reply is sent, as it could not be recorded.
     if (row < 2 || !column) return "";
     const cell = sheet.getRange(row, column);
     if (cell.getValue() !== "") return ""; // Already handled, so this is a repeat.
@@ -230,10 +248,10 @@ function repliedRecently_(sheet, column, email) {
     Date.now() - new Date(row[0]).getTime() < REPLY_GAP_MS);
 }
 
-/** 0 when the heading is missing. Then no reply is sent, as it could not be recorded. */
-function replyColumn_(sheet) {
+/** 0 when the heading is missing. */
+function columnOf_(sheet, heading) {
   const headings = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  return headings.indexOf(REPLY_HEADER) + 1;
+  return headings.indexOf(heading) + 1;
 }
 
 /** A name safe to put in an email, or "" when it could carry a link or a message. */
