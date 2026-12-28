@@ -1,0 +1,7 @@
+# Read by Cloudflare. Built files carry a hash in their name, so they never change.
+/assets/*
+  Cache-Control: public, max-age=31556952, immutable
+
+# Keep Cloudflare's own test addresses out of search results.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

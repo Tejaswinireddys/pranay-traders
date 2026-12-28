@@ -59,6 +59,10 @@ Put a new photo in `client/src/assets/`, add its name to `script/photos.py`, and
 
 Vercel serves the static files plus one function, `api/inquiries.ts`, which saves quote requests to a Google Sheet. The Express server, its other `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel needs the Express server.
 
+### Cloudflare
+
+`wrangler.jsonc` deploys the same site to Cloudflare Workers. `worker/index.ts` runs `api/inquiries.ts` for the form, and answers Range requests for the videos, which iPhones need. Connect the repository under Workers & Pages with the deploy command `npx wrangler@4.177.0 deploy`, and leave the build command empty because `wrangler.jsonc` runs the build. Set `INQUIRY_SCRIPT_URL` and `INQUIRY_SCRIPT_SECRET` as secrets on the Worker. `client/public/_headers` holds the caching rules and keeps `workers.dev` addresses out of search results.
+
 ## Quote requests
 
 The form posts to `api/inquiries.ts`, which passes each request to the Apps Script inside the enquiries Google Sheet. The script (`google/enquiries.gs`) saves a row, then emails `pranaytradersap@gmail.com`. If the email fails, the row stays and its "Emailed" column says so. If the row can't be saved, the form tells the buyer that nothing was sent and offers WhatsApp and email.
@@ -70,11 +74,11 @@ Setup, signed in to Google as the account that should own the sheet:
 1. Create a sheet, open Extensions > Apps Script, and replace the sample code with `google/enquiries.gs`.
 2. Run `setup` once and approve access. The execution log prints the secret.
 3. Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone".
-4. In Vercel, set `INQUIRY_SCRIPT_URL` (the web app URL ending in `/exec`) and `INQUIRY_SCRIPT_SECRET`, then redeploy.
+4. In Vercel or Cloudflare, set `INQUIRY_SCRIPT_URL` (the web app URL ending in `/exec`) and `INQUIRY_SCRIPT_SECRET`, then redeploy.
 
 The "Something else" tab of the form sends messages that are not quote requests. Their "Order type" is the topic (Question, Existing order, Supplier or service offer, Job, Something else) and the product, quantity and destination stay blank.
 
-Do not rename the "Enquiries" tab or move its columns. Extra columns to the right are fine. To replace the secret, delete `SECRET` under Project Settings > Script Properties, run `setup` again, and update Vercel.
+Do not rename the "Enquiries" tab or move its columns. Extra columns to the right are fine. To replace the secret, delete `SECRET` under Project Settings > Script Properties, run `setup` again, and update the host.
 
 ## Admin Access
 
