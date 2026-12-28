@@ -30,8 +30,7 @@ export const BUSINESS = {
   phoneDisplay: "+91 99486 82259",
   phoneRaw: "+919948682259",
   whatsapp: "919948682259",
-  emailPrimary: "contact@pranaytraders.com",
-  emailSecondary: "pranaytradersap@gmail.com",
+  emailPrimary: "pranaytradersap@gmail.com",
   // Icons render only when a real https URL is configured.
   showSocials: true,
   linkedin: configuredUrl(import.meta.env.VITE_LINKEDIN_URL, SOCIAL_FALLBACKS.linkedin),

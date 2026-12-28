@@ -4,7 +4,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAdmin } from "@/lib/admin";
 import { useToast } from "@/hooks/use-toast";
 import type { Post, GalleryItem, Inquiry } from "@shared/schema";
-import { Logo } from "@/components/Logo";
+import { LogoBadge } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -108,7 +108,7 @@ function LoginScreen() {
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col items-center justify-center px-4 py-16">
       <div className="w-full rounded-2xl border border-card-border bg-card p-8">
         <div className="flex justify-center">
-          <Logo showText={false} />
+          <LogoBadge className="h-28 w-28" />
         </div>
         <h1 className="mt-5 text-center font-display text-2xl font-extrabold text-foreground">
           Owner Login

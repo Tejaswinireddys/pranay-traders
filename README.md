@@ -53,7 +53,11 @@ ffmpeg -i charcoal-inspection-clip.mp4 -vf "fps=6,scale=478:850" -c:v libwebp -q
 
 `shared/pages.ts` holds each page's title and description. The build writes one HTML file per page from it, plus a `404.html`. Add new pages there as well as in `client/src/App.tsx`.
 
-Vercel serves the static files only: the Express server, its `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel and saved inquiries need the Express server.
+Vercel serves the static files plus one function, `api/inquiries.ts`, which emails quote requests. The Express server, its other `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel needs the Express server.
+
+## Quote request emails
+
+The function sends each request to `pranaytradersap@gmail.com` through that Gmail account. In Vercel, set `SMTP_PASSWORD` to a Google app password for the account (it needs 2-Step Verification), then redeploy. Until it is set, the form tells buyers that nothing was sent and offers WhatsApp and email. `SMTP_USER`, `SMTP_HOST` and `SMTP_PORT` are optional, for moving to another mail provider.
 
 ## Admin Access
 
@@ -62,6 +66,6 @@ Set `ADMIN_PASSWORD` before starting the server. Login is disabled when that var
 ## Contact
 
 - **Phone / WhatsApp:** +91 99486 82259
-- **Email:** pranaytradersap@gmail.com · contact@pranaytraders.com
+- **Email:** pranaytradersap@gmail.com
 - **Location:** Andhra Pradesh, India
 - **LinkedIn / Instagram:** set `VITE_LINKEDIN_URL` and `VITE_INSTAGRAM_URL` (see `.env.example`). Icons stay hidden until those are set.

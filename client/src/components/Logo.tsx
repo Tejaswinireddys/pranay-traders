@@ -1,61 +1,41 @@
 import { BUSINESS } from "@/lib/business";
+import badge from "@/assets/logo-badge.webp";
+import mark from "@/assets/logo-mark.webp";
 
-export function Logo({
-  className = "",
-  showText = true,
-  inverted = false,
-}: {
-  className?: string;
-  showText?: boolean;
-  inverted?: boolean;
-}) {
+/** Header logo: the flame from the badge, with the name as readable text. */
+export function Logo() {
   return (
-    <div className={`flex items-center gap-2.5 ${className}`} data-testid="logo">
-      <svg
-        width="40"
-        height="40"
-        viewBox="0 0 40 40"
-        fill="none"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <rect width="40" height="40" rx="9" fill="#161412" />
-        {/* Hexagonal carbon-crystal frame */}
-        <polygon
-          points="20,4.5 33.5,12.2 33.5,27.8 20,35.5 6.5,27.8 6.5,12.2"
-          fill="none"
-          stroke="#F5EFE6"
-          strokeWidth="1.9"
-          strokeLinejoin="round"
-        />
-        {/* Amber ember facet */}
-        <polygon points="20,6.5 9.8,12.4 15.2,15.2 20,12.2" fill="#EA7317" />
-        {/* Interlocking PT monogram */}
-        <path
-          d="M12.6 27.4V15.2h5.2c2.2 0 3.6 1.2 3.6 3.1 0 2-1.4 3.2-3.6 3.2h-2.3v5.9h-2.9Zm2.9-8.5h2c.9 0 1.4-.4 1.4-1.1s-.5-1.1-1.4-1.1h-2v2.2Z"
-          fill="#F5EFE6"
-        />
-        <path
-          d="M21.8 15.2h7.6v2.5h-2.4v9.7h-2.9v-9.7h-2.3v-2.5Z"
-          fill="#F5EFE6"
-        />
-        {/* Subtle ember dot accent inside P bowl */}
-        <rect x="15.5" y="16.9" width="2.4" height="1.7" rx="0.4" fill="#EA7317" />
-      </svg>
-      {showText && (
-        <div className="leading-none">
-          <span
-            className={`block font-display text-[1.05rem] font-extrabold tracking-tight ${
-              inverted ? "text-sidebar-foreground" : "text-foreground"
-            }`}
-          >
-            {BUSINESS.name}
-          </span>
-          <span className="mt-0.5 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
-            Wood Charcoal Trading
-          </span>
-        </div>
-      )}
+    <div className="flex items-center gap-2.5" data-testid="logo">
+      <img
+        src={mark}
+        alt=""
+        width={44}
+        height={44}
+        className="h-11 w-11 shrink-0"
+      />
+      <div className="leading-none">
+        <span className="block font-display text-[1.05rem] font-extrabold tracking-tight text-foreground">
+          {BUSINESS.name}
+        </span>
+        <span className="mt-0.5 block text-xs font-semibold uppercase tracking-[0.08em] text-primary">
+          Hardwood Charcoal
+        </span>
+      </div>
     </div>
+  );
+}
+
+/** The full round badge, for places with room to read its lettering. */
+export function LogoBadge({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src={badge}
+      alt="Pranay Traders, Hardwood Charcoal"
+      width={480}
+      height={480}
+      loading="lazy"
+      className={className}
+      data-testid="logo-badge"
+    />
   );
 }

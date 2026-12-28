@@ -1,6 +1,6 @@
 import { ReactNode, useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Logo } from "./Logo";
+import { Logo, LogoBadge } from "./Logo";
 import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
 import { GRADES } from "@/lib/grades";
 import { Button } from "@/components/ui/button";
@@ -154,7 +154,7 @@ function Footer() {
     <footer className="border-t border-border bg-sidebar text-sidebar-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-1">
-          <Logo inverted />
+          <LogoBadge className="h-40 w-40" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-sidebar-foreground/75">
             Direct wood charcoal trader based in Andhra Pradesh, India.
             Supplying graded hardwood charcoal for domestic full-truckload

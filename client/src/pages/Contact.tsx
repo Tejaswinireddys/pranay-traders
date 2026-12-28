@@ -48,6 +48,8 @@ export default function Contact() {
   const [productGrade, setProductGrade] = useState(PRODUCT_GRADES[0]);
   const [incoterm, setIncoterm] = useState(INCOTERMS[0]);
   const [fallbackSummary, setFallbackSummary] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [website, setWebsite] = useState("");
 
   const form = useForm<InsertInquiry>({
     resolver: zodResolver(insertInquirySchema),
@@ -102,28 +104,42 @@ export default function Contact() {
         ...data,
         message: `[${mode === "export" ? `EXPORT | ${incoterm}` : "DOMESTIC"}] [${productGrade}]\n${data.message}`,
       };
-      return apiRequest("POST", "/api/inquiries", enriched);
+      return apiRequest("POST", "/api/inquiries", { ...enriched, website });
     },
     onSuccess: () => {
       setFallbackSummary(null);
+      setSent(true);
       toast({
-        title: "RFQ received",
-        description:
-          "Thank you. Pranay Traders has logged your quote request and will respond shortly.",
+        title: "Quote request sent",
+        description: "Thank you. It has reached our trade desk.",
       });
       form.reset();
     },
     onError: (_e: Error, variables: InsertInquiry) => {
-      // On static Vercel hosting without an Express backend, keep the lead alive via instant WhatsApp/Email handoff.
+      // Say plainly that nothing was sent, and offer the same request by WhatsApp or email.
       const summary = buildFormattedMessage(variables);
       setFallbackSummary(summary);
       toast({
-        title: "Ready to dispatch your RFQ",
+        variant: "destructive",
+        title: "Your request was not sent",
         description:
-          "Send your pre-filled quote directly via WhatsApp or Email below for the fastest response.",
+          "Something went wrong on our side. Use WhatsApp or email below instead.",
       });
     },
   });
+
+  const submit = (data: InsertInquiry) => {
+    if (mode === "export" && !data.email) {
+      form.setError(
+        "email",
+        { message: "Enter an email for export quotes" },
+        { shouldFocus: true },
+      );
+      return;
+    }
+    setSent(false);
+    mutation.mutate(data);
+  };
 
   return (
     <div>
@@ -193,7 +209,7 @@ export default function Contact() {
 
               <Form {...form}>
                 <form
-                  onSubmit={form.handleSubmit((d) => mutation.mutate(d))}
+                  onSubmit={form.handleSubmit(submit)}
                   className="mt-6 space-y-5"
                 >
                   {/* PRODUCT GRADE + INCOTERM (EXPORT) */}
@@ -380,10 +396,45 @@ export default function Contact() {
                     )}
                   />
 
-                  {fallbackSummary && (
-                    <div className="rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm">
+                  {/* Bots fill this in; people never see it. */}
+                  <div className="hidden" aria-hidden="true">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </label>
+                  </div>
+
+                  {sent && (
+                    <div
+                      role="status"
+                      className="rounded-xl border border-green-600/50 bg-green-600/10 p-4 text-sm"
+                      data-testid="status-inquiry-sent"
+                    >
                       <p className="font-semibold text-foreground">
-                        Send your formatted RFQ directly with one click:
+                        Your quote request has been sent.
+                      </p>
+                      <p className="mt-1 text-muted-foreground">
+                        We will reply using the phone number or email you gave.
+                      </p>
+                    </div>
+                  )}
+
+                  {fallbackSummary && (
+                    <div
+                      role="alert"
+                      data-testid="status-inquiry-failed"
+                      className="rounded-xl border border-primary/40 bg-primary/10 p-4 text-sm"
+                    >
+                      <p className="font-semibold text-foreground">
+                        Your request was not sent. Send the same details
+                        yourself:
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2.5">
                         <Button asChild size="sm" className="font-semibold">
@@ -426,7 +477,7 @@ export default function Contact() {
                       disabled={mutation.isPending}
                       data-testid="button-submit-inquiry"
                     >
-                      {mutation.isPending ? "Submitting..." : "Submit RFQ"}
+                      {mutation.isPending ? "Sending..." : "Send quote request"}
                     </Button>
                     <Button
                       asChild
