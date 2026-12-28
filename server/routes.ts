@@ -78,7 +78,17 @@ export async function registerRoutes(
     if (!parsed.success) {
       return res.status(400).json({ message: parsed.error.errors[0]?.message });
     }
-    res.status(201).json(await storage.createInquiry(parsed.data));
+    // The inquiries table has no columns for these, so keep them with the message.
+    const extras = [req.body.orderType, req.body.product]
+      .filter((v) => typeof v === "string" && v)
+      .map((v) => `[${v}]`)
+      .join(" ");
+    const message = extras
+      ? `${extras}\n${parsed.data.message}`
+      : parsed.data.message;
+    res
+      .status(201)
+      .json(await storage.createInquiry({ ...parsed.data, message }));
   });
 
   app.get("/api/inquiries", requireAdmin, async (_req, res) => {

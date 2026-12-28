@@ -53,11 +53,20 @@ ffmpeg -i charcoal-inspection-clip.mp4 -vf "fps=6,scale=478:850" -c:v libwebp -q
 
 `shared/pages.ts` holds each page's title and description. The build writes one HTML file per page from it, plus a `404.html`. Add new pages there as well as in `client/src/App.tsx`.
 
-Vercel serves the static files plus one function, `api/inquiries.ts`, which emails quote requests. The Express server, its other `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel needs the Express server.
+Vercel serves the static files plus one function, `api/inquiries.ts`, which saves quote requests to a Google Sheet. The Express server, its other `/api` routes and the database are not deployed there. `vercel.json` therefore builds with `VITE_HAS_API=false`, which makes the gallery and updates pages use their built-in content. The admin panel needs the Express server.
 
-## Quote request emails
+## Quote requests
 
-The function sends each request to `pranaytradersap@gmail.com` through that Gmail account. In Vercel, set `SMTP_PASSWORD` to a Google app password for the account (it needs 2-Step Verification), then redeploy. Until it is set, the form tells buyers that nothing was sent and offers WhatsApp and email. `SMTP_USER`, `SMTP_HOST` and `SMTP_PORT` are optional, for moving to another mail provider.
+The form posts to `api/inquiries.ts`, which passes each request to the Apps Script inside the enquiries Google Sheet. The script (`google/enquiries.gs`) saves a row, then emails `pranaytradersap@gmail.com`. If the email fails, the row stays and its "Emailed" column says so. If the row can't be saved, the form tells the buyer that nothing was sent and offers WhatsApp and email.
+
+Setup, signed in to Google as the account that should own the sheet:
+
+1. Create a sheet, open Extensions > Apps Script, and replace the sample code with `google/enquiries.gs`.
+2. Run `setup` once and approve access. The execution log prints the secret.
+3. Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone".
+4. In Vercel, set `INQUIRY_SCRIPT_URL` (the web app URL ending in `/exec`) and `INQUIRY_SCRIPT_SECRET`, then redeploy.
+
+Do not rename the "Enquiries" tab or move its columns. Extra columns to the right are fine. To replace the secret, delete `SECRET` under Project Settings > Script Properties, run `setup` again, and update Vercel.
 
 ## Admin Access
 

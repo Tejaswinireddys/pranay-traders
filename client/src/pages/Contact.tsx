@@ -100,11 +100,12 @@ export default function Contact() {
 
   const mutation = useMutation({
     mutationFn: async (data: InsertInquiry) => {
-      const enriched: InsertInquiry = {
+      return apiRequest("POST", "/api/inquiries", {
         ...data,
-        message: `[${mode === "export" ? `EXPORT | ${incoterm}` : "DOMESTIC"}] [${productGrade}]\n${data.message}`,
-      };
-      return apiRequest("POST", "/api/inquiries", { ...enriched, website });
+        orderType: mode === "export" ? `Export, ${incoterm}` : "Domestic",
+        product: productGrade,
+        website,
+      });
     },
     onSuccess: () => {
       setFallbackSummary(null);

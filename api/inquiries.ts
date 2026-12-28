@@ -1,11 +1,14 @@
-import nodemailer from "nodemailer";
 import { z } from "zod";
 
-// Vercel Function behind the quote form. It emails each request to the trade
-// desk inbox and answers 201 only after the mail server has accepted it, so
+// Vercel Function behind the quote form. It hands each request to the Apps
+// Script inside the enquiries Google Sheet (google/enquiries.gs), which saves a
+// row and emails the trade desk. It answers 201 only after the row is saved, so
 // buyers never see a success message for a request that went nowhere.
 
-const INBOX = "pranaytradersap@gmail.com";
+export const config = { maxDuration: 30 };
+
+// Apps Script is often slow to start, so allow it most of the function's time.
+const SCRIPT_TIMEOUT_MS = 25_000;
 const MAX_BODY_BYTES = 20_000;
 const LIMIT = { requests: 5, windowMs: 10 * 60 * 1000 };
 
@@ -22,6 +25,8 @@ const inquirySchema = z.object({
   email: z.string().trim().max(200).email().or(z.literal("")).nullish(),
   quantity: oneLine(120).nullish(),
   location: oneLine(200).nullish(),
+  orderType: oneLine(80).nullish(),
+  product: oneLine(120).nullish(),
   message: z.string().trim().min(2).max(5000),
   // Hidden from people. Only bots fill it in.
   website: z.string().max(0).nullish(),
@@ -65,12 +70,11 @@ export async function POST(request: Request): Promise<Response> {
   if (!parsed.success)
     return reply(400, "Please check the form and try again.");
 
-  const user = process.env.SMTP_USER?.trim() || INBOX;
-  // Google shows app passwords in groups of four; the spaces are not part of it.
-  const pass = process.env.SMTP_PASSWORD?.replace(/\s+/g, "");
-  if (!pass) {
+  const url = process.env.INQUIRY_SCRIPT_URL?.trim() ?? "";
+  const secret = process.env.INQUIRY_SCRIPT_SECRET?.trim();
+  if (!url.startsWith("https://script.google.com/") || !secret) {
     console.error(
-      "SMTP_PASSWORD is not set, so quote requests cannot be emailed.",
+      "INQUIRY_SCRIPT_URL or INQUIRY_SCRIPT_SECRET is missing or wrong, so quote requests cannot be saved.",
     );
     return reply(503, "Online requests are unavailable right now.");
   }
@@ -80,50 +84,27 @@ export async function POST(request: Request): Promise<Response> {
   if (overLimit(ip))
     return reply(429, "Too many requests. Please try again later.");
 
-  const { name, phone, email, quantity, location, message } = parsed.data;
-  const text = [
-    `Name / company: ${name}`,
-    `Phone / WhatsApp: ${phone}`,
-    `Email: ${email || "not given"}`,
-    `Quantity: ${quantity || "not given"}`,
-    `Destination: ${location || "not given"}`,
-    "",
-    message,
-    "",
-    "Sent from the quote form on the Pranay Traders website.",
-  ].join("\n");
-
-  const port = Number(process.env.SMTP_PORT) || 465;
-  const transport = nodemailer.createTransport({
-    host: process.env.SMTP_HOST?.trim() || "smtp.gmail.com",
-    port,
-    secure: port === 465,
-    requireTLS: port !== 465,
-    auth: { user, pass },
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 12000,
-  });
-
+  const { website: _website, ...inquiry } = parsed.data;
   try {
-    await transport.sendMail({
-      from: { name: "Pranay Traders website", address: user },
-      to: INBOX,
-      replyTo: email || undefined,
-      subject: `Charcoal quote request from ${name}`,
-      text,
+    // Apps Script answers through a redirect, which fetch follows.
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...inquiry, secret }),
+      signal: AbortSignal.timeout(SCRIPT_TIMEOUT_MS),
     });
+    // Google sends an HTML page, often with status 200, when the script can't run.
+    const result = await response.json().catch(() => null);
+    if (result?.ok !== true) {
+      console.error(
+        "Quote request was not saved:",
+        response.status,
+        result?.error ?? "no valid answer from the script",
+      );
+      return reply(502, "The request could not be sent.");
+    }
   } catch (error) {
-    // The code says what went wrong without logging the buyer's details.
-    const { code, responseCode } = error as {
-      code?: string;
-      responseCode?: number;
-    };
-    console.error(
-      "Quote request was not accepted for delivery:",
-      code,
-      responseCode,
-    );
+    console.error("Quote request was not saved:", (error as Error).name);
     return reply(502, "The request could not be sent.");
   }
   return reply(201, "Sent.");
