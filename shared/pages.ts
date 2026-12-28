@@ -12,19 +12,14 @@ export interface PageMeta {
 
 export const PAGES: Record<string, PageMeta> = {
   "/": {
-    title: "Pranay Traders | Hardwood Charcoal Exporter & Bulk Supplier, India",
+    title: "Pranay Traders | Bulk Hardwood Charcoal Supplier, India",
     description:
-      "Pranay Traders supplies graded natural hardwood charcoal direct from Andhra Pradesh, India. Domestic full-truckload supply and 20ft/40ft container exports for wholesalers, restaurants, BBQ distributors, and industrial buyers.",
+      "Pranay Traders supplies graded natural hardwood charcoal direct from Andhra Pradesh, India. Full-truckload supply across India for wholesalers, restaurants, BBQ distributors, and industrial buyers.",
   },
   "/products": {
     title: "Charcoal Grades & Specifications | Pranay Traders",
     description:
-      "Compare hardwood lump, export and cylindrical, restaurant and BBQ, and bagged wholesale charcoal, with specifications, packing options and quick quote requests.",
-  },
-  "/exports": {
-    title: "Charcoal Exports, Ports & Shipping Terms | Pranay Traders",
-    description:
-      "20ft and 40ft HC charcoal containers from Visakhapatnam, Krishnapatnam, Kakinada and Chennai on FOB, CIF or EXW terms, plus full truckloads across India.",
+      "Compare hardwood lump, cylindrical, restaurant and BBQ, and bagged wholesale charcoal, with specifications, packing options and quick quote requests.",
   },
   "/gallery": {
     title: "Charcoal Stock & Yard Gallery | Pranay Traders",
@@ -34,7 +29,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/about": {
     title: "About Us | Pranay Traders, Andhra Pradesh",
     description:
-      "Pranay Traders is a wood charcoal trading company in Andhra Pradesh, India, supplying wholesalers, hospitality groups, industrial plants and overseas importers.",
+      "Pranay Traders is a wood charcoal trading company in Andhra Pradesh, India, supplying wholesalers, hospitality groups and industrial plants across India.",
   },
   "/updates": {
     title: "Stock & Dispatch Updates | Pranay Traders",
@@ -44,7 +39,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/contact": {
     title: "Request a Charcoal Quote or Ask a Question | Pranay Traders",
     description:
-      "Request a domestic truckload or export container quote for hardwood charcoal. Share your grade, volume and destination by form, WhatsApp, phone or email.",
+      "Request a hardwood charcoal quote for delivery anywhere in India. Share your grade, volume and delivery city by form, WhatsApp, phone or email.",
   },
   "/admin": {
     title: "Admin | Pranay Traders",

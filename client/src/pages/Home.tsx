@@ -20,9 +20,9 @@ const PRODUCTS = [
     img: PHOTOS.prodWood,
   },
   {
-    id: GRADES.export.id,
-    title: GRADES.export.name,
-    desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for overseas importers and bulk contracts.",
+    id: GRADES.cylindrical.id,
+    title: GRADES.cylindrical.name,
+    desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for bulk contracts.",
     img: PHOTOS.prodIndustrial,
   },
   {
@@ -41,8 +41,7 @@ const PRODUCTS = [
 
 const FACTS = [
   { label: "Origin", value: "Andhra Pradesh, India" },
-  { label: "Export", value: "20ft & 40ft HC (FOB / CIF)" },
-  { label: "Domestic", value: "Full truckload, pan-India" },
+  { label: "Delivery", value: "Full truckload, pan-India" },
   { label: "Quality", value: "Screened & weighbridge verified" },
 ];
 
@@ -61,13 +60,13 @@ const STEPS = [
   },
   {
     title: "Screened and bagged",
-    desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging for hospitality or export.",
+    desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging.",
     img: PHOTOS.yardSacksOpen,
     alt: "Open jute sacks filled with hardwood charcoal",
   },
   {
     title: "Weighed and loaded",
-    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks or containers. The truck varies from load to load.",
+    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks. The truck varies from load to load.",
     img: PHOTOS.galTruck,
     alt: "Workers loading charcoal sacks onto a truck",
   },
@@ -79,12 +78,12 @@ const WHY = [
     desc: "Every dispatch is inspected for lump size, moisture, and fines before the load leaves the yard.",
   },
   {
-    title: "Domestic and port logistics",
-    desc: "Direct road dispatch across India and container loading via Visakhapatnam, Krishnapatnam, Kakinada, and Chennai.",
+    title: "Pan-India logistics",
+    desc: "Direct road dispatch across India.",
   },
   {
     title: "Direct yard pricing",
-    desc: "Transparent rates without broker layers, for wholesalers and container buyers alike.",
+    desc: "Transparent rates without broker layers, for wholesalers and bulk buyers alike.",
   },
   {
     title: "Built for repeat contracts",
@@ -115,8 +114,8 @@ function Hero() {
             <span className="md:block">from source</span>
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Screened, high-density natural wood charcoal for Indian industrial
-            and hospitality buyers, and for 20ft and 40ft container importers.
+            Screened, high-density natural wood charcoal for industrial,
+            hospitality and wholesale buyers across India.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg" className="font-semibold">
@@ -138,7 +137,7 @@ function Hero() {
         </div>
 
         <div className="mt-24 flex items-end md:mt-10 justify-between gap-6 pr-16">
-          <dl className="hidden flex-1 grid-cols-4 gap-6 border-t border-white/25 pt-4 lg:grid">
+          <dl className="hidden flex-1 grid-cols-3 gap-6 border-t border-white/25 pt-4 lg:grid">
             {FACTS.map((f) => (
               <div key={f.label}>
                 <dt className="text-sm text-white/70">{f.label}</dt>
@@ -174,7 +173,7 @@ export default function Home() {
     <div>
       <Hero />
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-b border-border bg-card px-4 py-8 sm:px-6 lg:hidden">
+      <dl className="grid gap-x-6 gap-y-5 border-b sm:grid-cols-3 border-border bg-card px-4 py-8 sm:px-6 lg:hidden">
         {FACTS.map((f) => (
           <div key={f.label}>
             <dt className="text-sm text-muted-foreground">{f.label}</dt>
@@ -226,40 +225,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TWO SUPPLY ROUTES */}
+      {/* SUPPLY */}
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="border-b border-border py-14 lg:border-b-0 lg:border-r lg:py-20 lg:pr-14">
-            <h2 className="font-headline text-5xl font-extrabold uppercase leading-[0.92] sm:text-7xl">
-              By truck, across India
-            </h2>
-            <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
+        <div className="mx-auto grid max-w-7xl gap-x-14 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-20">
+          <h2 className="font-headline text-5xl font-extrabold uppercase leading-[0.92] sm:text-7xl">
+            By truck, across India
+          </h2>
+          <div>
+            <p className="mt-5 max-w-prose lg:mt-0 leading-relaxed text-muted-foreground">
               Full truckload and recurring bagged deliveries for wholesalers,
               hotels, restaurants, tandoor kitchens, and industrial buyers, with
               GST invoicing and weighbridge verification.
             </p>
             <Button asChild variant="outline" className="mt-7 font-semibold">
               <Link href="/contact?mode=domestic">
-                Domestic inquiry <ArrowRight className="ml-1.5 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-          <div className="py-14 lg:py-20 lg:pl-14">
-            <h2 className="font-headline text-5xl font-extrabold uppercase leading-[0.92] sm:text-7xl">
-              By container, worldwide
-            </h2>
-            <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
-              Export-graded charcoal in PP woven, Kraft, or private-label bags,
-              shipped in 20ft and 40ft HC containers on FOB or CIF terms.
-            </p>
-            <ul className="mt-5 grid gap-x-6 gap-y-1.5 text-sm font-semibold sm:grid-cols-2">
-              {BUSINESS.exportPorts.map((port) => (
-                <li key={port}>{port}</li>
-              ))}
-            </ul>
-            <Button asChild variant="outline" className="mt-7 font-semibold">
-              <Link href="/exports">
-                Exports and logistics <ArrowRight className="ml-1.5 h-4 w-4" />
+                Request a quote <ArrowRight className="ml-1.5 h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -303,8 +283,7 @@ export default function Home() {
             Tell us the grade, the tonnage and where it's going
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-            Request a domestic truckload quote, container FOB/CIF pricing, or a
-            sample stock inspection video.
+            Request a truckload quote or a sample stock inspection video.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="font-semibold">

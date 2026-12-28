@@ -25,7 +25,6 @@ import {
   Linkedin,
   Instagram,
   CheckCircle2,
-  Ship,
   Truck,
   MessageCircle,
 } from "lucide-react";
@@ -33,13 +32,11 @@ import { SiWhatsapp } from "react-icons/si";
 
 const PRODUCT_GRADES: string[] = [
   GRADES.lump.name,
-  GRADES.export.name,
+  GRADES.cylindrical.name,
   GRADES.bbq.name,
   GRADES.bags.name,
   "Custom / Mixed Requirement",
 ];
-
-const INCOTERMS = ["FOB (Indian Port)", "CIF (Destination Port)", "EXW (Yard)"];
 
 // Saved in the enquiry sheet as the kind of enquiry, so keep these exact names.
 const TOPICS = [
@@ -53,13 +50,12 @@ const TOPICS = [
   { value: "Something else", label: "Something else" },
 ];
 
-type BuyerMode = "domestic" | "export" | "question";
+type BuyerMode = "domestic" | "question";
 
 export default function Contact() {
   const { toast } = useToast();
   const [mode, setMode] = useState<BuyerMode>("domestic");
   const [productGrade, setProductGrade] = useState(PRODUCT_GRADES[0]);
-  const [incoterm, setIncoterm] = useState(INCOTERMS[0]);
   const [topic, setTopic] = useState(TOPICS[0].value);
   const [fallbackSummary, setFallbackSummary] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -77,18 +73,14 @@ export default function Contact() {
     },
   });
 
-  // Auto-prefill when arriving from /products quick-select pills or /exports CTAs
+  // Auto-prefill when arriving from /products quick-select pills
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const paramMode = params.get("mode");
     const paramProduct = params.get("product");
     const paramQty = params.get("qty");
 
-    if (
-      paramMode === "export" ||
-      paramMode === "domestic" ||
-      paramMode === "question"
-    ) {
+    if (paramMode === "domestic" || paramMode === "question") {
       setMode(paramMode);
     }
     if (paramProduct && PRODUCT_GRADES.includes(paramProduct)) {
@@ -108,11 +100,7 @@ export default function Contact() {
 
   const isQuestion = mode === "question";
   const kind = isQuestion ? "message" : "request";
-  const orderType = isQuestion
-    ? topic
-    : mode === "export"
-      ? `Export, ${incoterm}`
-      : "Domestic";
+  const orderType = isQuestion ? topic : "Domestic";
 
   const buildFormattedMessage = (data: InsertInquiry) => {
     const contact = [
@@ -123,13 +111,10 @@ export default function Contact() {
     const lines = isQuestion
       ? [`About: ${topic}`, ...contact, `Message: ${data.message}`]
       : [
-          `Order Type: ${mode === "export" ? "International Export" : "Domestic (India)"}`,
+          "Order Type: Domestic (India)",
           `Product Grade: ${productGrade}`,
           data.quantity ? `Quantity / Volume: ${data.quantity}` : null,
-          mode === "export" ? `Preferred Incoterm: ${incoterm}` : null,
-          data.location
-            ? `${mode === "export" ? "Destination Country & Port" : "Delivery City & State"}: ${data.location}`
-            : null,
+          data.location ? `Delivery City & State: ${data.location}` : null,
           ...contact,
           `Details: ${data.message}`,
         ];
@@ -180,11 +165,7 @@ export default function Contact() {
         ? true
         : fail("phone", "Enter a phone number or an email");
     const phoneOk = phone ? true : fail("phone", "Please enter a phone number");
-    const emailOk =
-      mode === "export" && !email
-        ? fail("email", "Enter an email for export quotes")
-        : true;
-    return phoneOk && emailOk;
+    return phoneOk;
   };
 
   const submit = (data: InsertInquiry) => {
@@ -205,7 +186,7 @@ export default function Contact() {
             Get a quote or ask a question
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Choose domestic or export for a price, or &ldquo;Something
+            Choose &ldquo;Get a quote&rdquo; for a price, or &ldquo;Something
             else&rdquo; for questions, existing orders, supplier offers and
             jobs.
           </p>
@@ -214,11 +195,11 @@ export default function Contact() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5">
-          {/* DUAL-MODE RFQ FORM */}
+          {/* ENQUIRY FORM */}
           <div className="min-w-0 lg:col-span-3">
             <div className="rounded-2xl border border-card-border bg-card p-6 sm:p-8">
               {/* MODE TOGGLE */}
-              <div className="grid grid-cols-2 gap-2 rounded-xl border sm:grid-cols-3 border-border bg-background p-1.5">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-border bg-background p-1.5">
                 <button
                   type="button"
                   onClick={() => changeMode("domestic")}
@@ -231,28 +212,14 @@ export default function Contact() {
                   }`}
                 >
                   <Truck className="h-4 w-4 shrink-0" />
-                  <span>Domestic</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => changeMode("export")}
-                  aria-pressed={mode === "export"}
-                  data-testid="tab-rfq-export"
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    mode === "export"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Ship className="h-4 w-4 shrink-0" />
-                  <span>Export</span>
+                  <span>Get a quote</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => changeMode("question")}
                   aria-pressed={isQuestion}
                   data-testid="tab-rfq-question"
-                  className={`col-span-2 flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors sm:col-span-1 ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
                     isQuestion
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
@@ -266,9 +233,7 @@ export default function Contact() {
               <h2 className="mt-6 font-display text-xl font-bold text-foreground">
                 {isQuestion
                   ? "Ask or tell us something"
-                  : mode === "export"
-                    ? "International Container Export RFQ"
-                    : "Domestic Bulk & Wholesale RFQ"}
+                  : "Bulk & Wholesale Quote"}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 {isQuestion
@@ -281,7 +246,7 @@ export default function Contact() {
                   onSubmit={form.handleSubmit(submit, () => void contactOk())}
                   className="mt-6 space-y-5"
                 >
-                  {/* TOPIC, OR PRODUCT GRADE + INCOTERM (EXPORT) */}
+                  {/* TOPIC, OR PRODUCT GRADE */}
                   {isQuestion ? (
                     <div>
                       <label
@@ -305,9 +270,7 @@ export default function Contact() {
                       </select>
                     </div>
                   ) : (
-                    <div
-                      className={`grid gap-5 ${mode === "export" ? "sm:grid-cols-2" : ""}`}
-                    >
+                    <div className="grid gap-5">
                       <div>
                         <label
                           htmlFor="grade"
@@ -329,30 +292,6 @@ export default function Contact() {
                           ))}
                         </select>
                       </div>
-
-                      {mode === "export" && (
-                        <div>
-                          <label
-                            htmlFor="incoterm"
-                            className="mb-2 block text-sm font-medium text-foreground"
-                          >
-                            Preferred Incoterm
-                          </label>
-                          <select
-                            id="incoterm"
-                            value={incoterm}
-                            onChange={(e) => setIncoterm(e.target.value)}
-                            data-testid="select-incoterm"
-                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            {INCOTERMS.map((t) => (
-                              <option key={t} value={t}>
-                                {t}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      )}
                     </div>
                   )}
 
@@ -384,11 +323,7 @@ export default function Contact() {
                           </FormLabel>
                           <FormControl>
                             <Input
-                              placeholder={
-                                mode === "export"
-                                  ? "With country code, e.g. +971"
-                                  : "+91 98XXX XXXXX"
-                              }
+                              placeholder="+91 98XXX XXXXX"
                               data-testid="input-phone"
                               {...field}
                             />
@@ -406,8 +341,7 @@ export default function Contact() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            {isQuestion ? "Email" : "Business Email"}{" "}
-                            {mode === "export" ? "*" : ""}
+                            {isQuestion ? "Email" : "Business Email"}
                           </FormLabel>
                           <FormControl>
                             <Input
@@ -428,18 +362,10 @@ export default function Contact() {
                         name="quantity"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>
-                              {mode === "export"
-                                ? "Volume (Containers / MT)"
-                                : "Quantity Required"}
-                            </FormLabel>
+                            <FormLabel>Quantity Required</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder={
-                                  mode === "export"
-                                    ? "e.g. 1x 20ft, 2x 40ft HC, 25 MT"
-                                    : "e.g. 500 kg, 10 Tons"
-                                }
+                                placeholder="e.g. 500 kg, 10 Tons"
                                 data-testid="input-quantity"
                                 {...field}
                                 value={field.value ?? ""}
@@ -458,18 +384,10 @@ export default function Contact() {
                       name="location"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>
-                            {mode === "export"
-                              ? "Destination Country & Port"
-                              : "Delivery City & State"}
-                          </FormLabel>
+                          <FormLabel>Delivery City &amp; State</FormLabel>
                           <FormControl>
                             <Input
-                              placeholder={
-                                mode === "export"
-                                  ? "e.g. Jebel Ali, UAE"
-                                  : "e.g. Hyderabad, Telangana"
-                              }
+                              placeholder="e.g. Hyderabad, Telangana"
                               data-testid="input-location"
                               {...field}
                               value={field.value ?? ""}
@@ -497,9 +415,7 @@ export default function Contact() {
                             placeholder={
                               isQuestion
                                 ? "Tell us what you need. For an existing order, include the order date and quantity."
-                                : mode === "export"
-                                  ? "Specify lump size preference, bag type (Kraft / PP / OEM branding), target delivery window, or lab test requirements..."
-                                  : "Specify bag weight (10 kg / 25 kg / 50 kg), GST billing, and expected delivery schedule..."
+                                : "Specify bag weight (10 kg / 25 kg / 50 kg), GST billing, and expected delivery schedule..."
                             }
                             data-testid="input-message"
                             {...field}
@@ -575,7 +491,7 @@ export default function Contact() {
                               BUSINESS.emailPrimary,
                               isQuestion
                                 ? `${topic} (website message)`
-                                : `Charcoal RFQ (${mode === "export" ? "Export" : "Domestic"}) — ${productGrade}`,
+                                : `Charcoal RFQ — ${productGrade}`,
                               fallbackSummary,
                             )}
                           >
@@ -608,7 +524,7 @@ export default function Contact() {
                         href={whatsappLink(
                           isQuestion
                             ? "Hello Pranay Traders, I have a question."
-                            : `Hello Pranay Traders, I would like a ${mode === "export" ? "container export" : "domestic bulk"} quote for ${productGrade}.`,
+                            : `Hello Pranay Traders, I would like a bulk quote for ${productGrade}.`,
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -676,7 +592,7 @@ export default function Contact() {
                     {BUSINESS.location}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Dispatching pan-India &amp; via East-Coast Indian Ports
+                    Dispatching pan-India
                   </p>
                 </div>
               </div>
@@ -717,12 +633,11 @@ export default function Contact() {
 
               <div className="rounded-xl border border-primary/30 bg-primary/10 p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-primary" /> Domestic FTL
-                  &amp; Export Containers
+                  <CheckCircle2 className="h-4 w-4 text-primary" /> Full
+                  truckloads across India
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  We handle full truckloads across India as well as 20ft and
-                  40ft HC container shipments on FOB / CIF terms.
+                  Tell us the delivery city and we quote for that load.
                 </p>
               </div>
             </div>

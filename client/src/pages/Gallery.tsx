@@ -11,8 +11,8 @@ import { X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 const DEFAULTS = [
   {
     img: PHOTOS.prodIndustrial,
-    caption: "Export-grade dense cylindrical hardwood charcoal",
-    category: "Export Grade",
+    caption: "Dense cylindrical hardwood charcoal",
+    category: "Cylindrical Grade",
   },
   {
     img: PHOTOS.yardPile,

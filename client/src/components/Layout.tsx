@@ -21,7 +21,6 @@ import { SiWhatsapp } from "react-icons/si";
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Products", href: "/products" },
-  { label: "Exports & Logistics", href: "/exports" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -157,8 +156,8 @@ function Footer() {
           <LogoBadge className="h-40 w-40" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-sidebar-foreground/75">
             Direct wood charcoal trader based in Andhra Pradesh, India.
-            Supplying graded hardwood charcoal for domestic full-truckload
-            buyers and international container exports.
+            Supplying graded hardwood charcoal to full-truckload buyers across
+            India.
           </p>
           <div className="mt-5 flex gap-3">
             {BUSINESS.showSocials && (
@@ -293,9 +292,7 @@ function Footer() {
           <p>
             © {new Date().getFullYear()} Pranay Traders. All rights reserved.
           </p>
-          <p>
-            Domestic Bulk &amp; Global Charcoal Exports · Andhra Pradesh, India
-          </p>
+          <p>Bulk Hardwood Charcoal · Andhra Pradesh, India</p>
         </div>
       </div>
     </footer>

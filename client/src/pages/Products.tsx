@@ -42,14 +42,14 @@ const PRODUCTS = [
       "Clean, long-lasting burn",
       "Moisture checked prior to bagging",
     ],
-    quantities: ["5 kg", "10 kg", "25 kg", "1 Ton", "20ft Container"],
+    quantities: ["5 kg", "10 kg", "25 kg", "1 Ton"],
   },
   {
-    id: GRADES.export.id,
+    id: GRADES.cylindrical.id,
     icon: Factory,
-    title: GRADES.export.name,
+    title: GRADES.cylindrical.name,
     img: PHOTOS.prodIndustrial,
-    desc: "Thick, high-density cylindrical hardwood charcoal logs built for international container importers, metallurgical/industrial applications, and high-volume contracts.",
+    desc: "Thick, high-density cylindrical hardwood charcoal logs built for metallurgical/industrial applications and high-volume contracts.",
     specs: [
       {
         label: "Piece Structure",
@@ -59,27 +59,13 @@ const PRODUCTS = [
         label: "Quality Indicator",
         value: "Crisp metallic ring, complete carbonization",
       },
-      {
-        label: "Container Loads",
-        value: "20ft & 40ft HC (loose-stacked or palletized)",
-      },
-      {
-        label: "Inspection",
-        value: "SGS / Intertek pre-shipment inspection supported",
-      },
     ],
     features: [
-      "Consistent batch density across shipments",
+      "Consistent batch density across dispatches",
       "Screened to keep fines and dust minimal",
-      "FOB / CIF export documentation ready",
       "Scheduled monthly contract supply",
     ],
-    quantities: [
-      "10 Tons",
-      "20ft Container",
-      "40ft HC Container",
-      "Monthly Contract",
-    ],
+    quantities: ["10 Tons", "Monthly Contract"],
   },
   {
     id: GRADES.bbq.id,
@@ -115,7 +101,7 @@ const PRODUCTS = [
     icon: Boxes,
     title: GRADES.bags.name,
     img: PHOTOS.yardSacksOpenWide,
-    desc: "Charcoal packed to specification in sturdy woven polypropylene, jute, or laminated Kraft sacks for regional wholesalers, retail chains, and overseas private-label buyers.",
+    desc: "Charcoal packed to specification in sturdy woven polypropylene, jute, or laminated Kraft sacks for regional wholesalers, retail chains, and private-label buyers.",
     specs: [
       {
         label: "Bag Options",
@@ -138,7 +124,7 @@ const PRODUCTS = [
       "Woven, jute, or Kraft sack packing",
       "Consistent net weight per bag",
       "Stackable for clean warehouse storage",
-      "Flexible domestic & export packing",
+      "Flexible packing options",
     ],
     quantities: ["25 kg bag", "50 kg bag", "5 Tons", "Full Truckload"],
   },
@@ -154,7 +140,7 @@ export default function Products() {
             Products &amp; Specifications
           </span>
           <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Graded wood charcoal for domestic &amp; global buyers
+            Graded wood charcoal for buyers across India
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Select any grade or click a quantity option below to pre-fill a
@@ -233,8 +219,7 @@ export default function Products() {
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {p.quantities.map((q) => {
-                    const isExport = q.toLowerCase().includes("container");
-                    const href = `/contact?mode=${isExport ? "export" : "domestic"}&product=${encodeURIComponent(p.title)}&qty=${encodeURIComponent(q)}`;
+                    const href = `/contact?mode=domestic&product=${encodeURIComponent(p.title)}&qty=${encodeURIComponent(q)}`;
                     return (
                       <Link
                         key={q}
@@ -279,25 +264,17 @@ export default function Products() {
       <section className="border-t border-border bg-card">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
-            Need custom lump sizing, OEM bags, or container pricing?
+            Need custom lump sizing or OEM bags?
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Share your target specifications and destination port or city for a
-            tailored quotation.
+            Share your target specifications and delivery city for a tailored
+            quotation.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="font-semibold">
               <Link href="/contact" data-testid="button-products-quote">
                 Open RFQ Form
               </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="font-semibold"
-            >
-              <Link href="/exports">View Export Logistics</Link>
             </Button>
           </div>
         </div>
