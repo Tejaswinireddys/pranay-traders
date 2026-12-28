@@ -1,6 +1,18 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/public",
+  "redirects": [
+    {
+      "source": "/exports/:path*",
+      "destination": "https://pranaytraders.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://pranaytraders.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|robots\\.txt|sitemap\\.xml|og-image\\.jpg).*)",
