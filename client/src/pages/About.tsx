@@ -22,17 +22,17 @@ const OPERATING_PRINCIPLES = [
   {
     icon: Truck,
     title: "Reliable Dispatch Schedules",
-    desc: "Coordinated road freight across India and east-coast port haulage so commercial buyers stay stocked year-round.",
+    desc: "Coordinated road freight across India so commercial buyers stay stocked year-round.",
   },
   {
     icon: HandCoins,
     title: "Direct, Transparent Rates",
-    desc: "Clear per-ton and FOB/CIF quotations with straightforward weight verification and zero hidden charges.",
+    desc: "Clear per-ton quotations with straightforward weight verification and zero hidden charges.",
   },
   {
     icon: Users,
     title: "Built Around Repeat Buyers",
-    desc: "We focus on long-term commercial partnerships with wholesalers, hospitality groups, industrial plants, and importers.",
+    desc: "We focus on long-term commercial partnerships with wholesalers, hospitality groups, and industrial plants.",
   },
 ];
 
@@ -46,12 +46,11 @@ export default function About() {
             About Pranay Traders
           </span>
           <h1 className="mt-2 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Direct hardwood charcoal trading from Andhra Pradesh to global markets
+            Direct hardwood charcoal trading from Andhra Pradesh
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            We bridge regional hardwood charcoal production with serious
-            domestic bulk buyers and international container importers through
-            consistent grading and dependable logistics.
+            We bridge regional hardwood charcoal production with serious bulk
+            buyers across India through consistent grading and dependable logistics.
           </p>
         </div>
       </section>
@@ -68,17 +67,17 @@ export default function About() {
                 Pranay Traders is a wood charcoal trading company operating out
                 of Andhra Pradesh, India. We supply natural hardwood lump
                 charcoal to wholesalers, hotel and restaurant chains, barbecue
-                distributors, industrial facilities, and overseas importers.
+                distributors, and industrial facilities.
               </p>
               <p>
                 In commodity trading, consistency matters more than promises.
                 Our operation focuses on four fundamentals: sourcing dense
                 hardwood stock, screening cleanly to control dust, verifying
-                moisture and weight before dispatch, and shipping on schedule.
+                moisture and weight before loading, and dispatching on schedule.
               </p>
               <p>
-                Whether you are ordering a domestic full truckload or planning a
-                recurring 20ft or 40ft container schedule, you deal directly with
+                Whether you are ordering a single full truckload or planning a
+                recurring supply schedule, you deal directly with
                 our trading desk for transparent pricing, live stock inspection
                 updates, and complete documentation.
               </p>
@@ -90,11 +89,6 @@ export default function About() {
                   data-testid="button-about-products"
                 >
                   View Specifications <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/exports">
-                <Button variant="outline" className="font-semibold">
-                  Exports &amp; Logistics
                 </Button>
               </Link>
             </div>
@@ -140,7 +134,7 @@ export default function About() {
             <p className="mt-2 leading-relaxed text-muted-foreground">
               To deliver consistently graded, high-heat hardwood charcoal with
               honest weight, clean documentation, and dependable dispatch for
-              both Indian bulk buyers and international importers.
+              bulk buyers across India.
             </p>
           </div>
           <div className="rounded-2xl border border-card-border bg-background p-8">
@@ -151,8 +145,8 @@ export default function About() {
               Our Vision
             </h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
-              To stand as a benchmark Indian wood charcoal exporter recognized
-              worldwide for transparent trading, verifiable quality control, and
+              To stand as a benchmark Indian wood charcoal supplier recognized
+              for transparent trading, verifiable quality control, and
               long-term commercial reliability.
             </p>
           </div>
@@ -166,7 +160,7 @@ export default function About() {
             How we operate
           </h2>
           <p className="mt-3 text-muted-foreground">
-            The standards behind every truckload and export container we ship.
+            The standards behind every truckload we dispatch.
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

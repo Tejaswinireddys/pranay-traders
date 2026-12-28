@@ -11,7 +11,6 @@ import {
   Boxes,
   ArrowRight,
   CheckCircle2,
-  Ship,
   Globe2,
   Scale,
 } from "lucide-react";
@@ -34,8 +33,8 @@ const PRODUCTS = [
   {
     id: "industrial",
     icon: Factory,
-    title: "Export & Cylindrical Grade",
-    desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for overseas importers and bulk contracts.",
+    title: "Cylindrical Grade",
+    desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for bulk contracts.",
     img: prodIndustrial,
   },
   {
@@ -59,11 +58,6 @@ const PROOF_METRICS = [
     icon: Globe2,
     label: "Direct Origin",
     value: "Andhra Pradesh, India",
-  },
-  {
-    icon: Ship,
-    label: "Export Readiness",
-    value: "20ft & 40ft HC (FOB / CIF)",
   },
   {
     icon: Truck,
@@ -91,12 +85,12 @@ const QC_STEPS = [
   {
     step: "03",
     title: "Multi-Stage Screening",
-    desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging for hospitality or export.",
+    desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging.",
   },
   {
     step: "04",
     title: "Moisture Check & Loading",
-    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks or containers.",
+    desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks.",
   },
 ];
 
@@ -108,13 +102,13 @@ const WHY = [
   },
   {
     icon: Truck,
-    title: "Domestic & Port Logistics",
-    desc: "Direct road dispatch across India and streamlined container loading via Visakhapatnam, Krishnapatnam, Kakinada, and Chennai.",
+    title: "Pan-India Logistics",
+    desc: "Direct road dispatch across India.",
   },
   {
     icon: HandCoins,
     title: "Direct Yard Pricing",
-    desc: "Straightforward, transparent rates without unnecessary broker layers for both wholesalers and container buyers.",
+    desc: "Straightforward, transparent rates without unnecessary broker layers for wholesale and bulk buyers.",
   },
   {
     icon: Globe2,
@@ -137,7 +131,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-              <Flame className="h-3.5 w-3.5" /> Andhra Pradesh, India · Domestic &amp; Export
+              <Flame className="h-3.5 w-3.5" /> Andhra Pradesh, India · Pan-India Supply
             </span>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Graded Hardwood <span className="text-primary">Charcoal</span>,
@@ -145,8 +139,8 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">
               Pranay Traders supplies screened, high-density natural wood
-              charcoal for Indian industrial and hospitality buyers as well as
-              global 20ft and 40ft container importers.
+              charcoal for Indian industrial, hospitality, and wholesale
+              buyers.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact">
@@ -155,7 +149,7 @@ export default function Home() {
                   className="font-semibold"
                   data-testid="button-hero-quote"
                 >
-                  Request Bulk / Export Quote{" "}
+                  Request Bulk Quote{" "}
                   <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Button>
               </Link>
@@ -176,7 +170,7 @@ export default function Home() {
 
       {/* OPERATIONAL PROOF STRIP */}
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
           {PROOF_METRICS.map((m) => (
             <div key={m.label} className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -193,9 +187,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TWO-TRACK SUPPLY MODEL */}
+      {/* SUPPLY MODEL */}
       <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6">
           <div className="rounded-2xl border border-card-border bg-card p-8">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
               <Truck className="h-4 w-4" /> Pan-India Supply
@@ -208,29 +202,9 @@ export default function Home() {
               hotels, restaurants, tandoor kitchens, and industrial buyers
               across India with GST invoicing and weighbridge verification.
             </p>
-            <Link href="/contact?mode=domestic" className="mt-5 inline-block">
+            <Link href="/contact" className="mt-5 inline-block">
               <Button variant="outline" size="sm" className="font-semibold">
-                Domestic Inquiry <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
-              </Button>
-            </Link>
-          </div>
-
-          <div className="rounded-2xl border border-primary/30 bg-card p-8">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-              <Ship className="h-4 w-4" /> International Trade
-            </div>
-            <h2 className="mt-2 font-display text-2xl font-extrabold text-foreground">
-              Global Container Exports
-            </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-              Export-graded charcoal in PP woven, Kraft, or OEM private-label
-              bags shipped in 20ft and 40ft HC containers via Visakhapatnam,
-              Krishnapatnam, Kakinada, and Chennai ports on FOB or CIF terms.
-            </p>
-            <Link href="/exports" className="mt-5 inline-block">
-              <Button variant="outline" size="sm" className="font-semibold">
-                Exports &amp; Logistics{" "}
-                <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                Send Inquiry <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </Button>
             </Link>
           </div>
@@ -245,7 +219,7 @@ export default function Home() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             Sorted by lump size, burn duration, and packaging format for
-            hospitality, wholesale, industrial, and export orders.
+            hospitality, wholesale, and industrial orders.
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -344,8 +318,7 @@ export default function Home() {
             How every consignment is prepared
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Four checkpoints from hardwood sourcing to final truck or container
-            loading.
+            Four checkpoints from hardwood sourcing to final truck loading.
           </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -378,7 +351,6 @@ export default function Home() {
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {[
-              "International Importers",
               "Regional Wholesalers",
               "Hotel & Restaurant Chains",
               "BBQ & Grill Distributors",
@@ -405,8 +377,7 @@ export default function Home() {
                 Ready to source graded hardwood charcoal?
               </h2>
               <p className="mt-2 text-sidebar-foreground/75">
-                Request a domestic truckload quote, container FOB/CIF pricing,
-                or sample stock inspection video.
+                Request a truckload quote or a sample stock inspection video.
               </p>
             </div>
             <div className="flex flex-wrap justify-center gap-3">

@@ -14,8 +14,8 @@ import prodIndustrial from "@/assets/prod_industrial.jpg";
 const DEFAULTS = [
   {
     img: prodIndustrial,
-    caption: "Export-grade dense cylindrical hardwood charcoal",
-    category: "Export Grade",
+    caption: "Dense cylindrical hardwood charcoal",
+    category: "Cylindrical Grade",
   },
   {
     img: prodWood,

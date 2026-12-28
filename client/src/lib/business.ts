@@ -25,7 +25,7 @@ function configuredHandle(envValue: string | undefined, fallback: string): strin
 export const BUSINESS = {
   name: "Pranay Traders",
   tagline: "Graded Hardwood Charcoal, Direct from Andhra Pradesh",
-  subTagline: "Domestic Full-Truckload Supply & Global Container Exports",
+  subTagline: "Full-Truckload Supply Across India",
   location: "Andhra Pradesh, India",
   phoneDisplay: "+91 99486 82259",
   phoneRaw: "+919948682259",
@@ -45,12 +45,6 @@ export const BUSINESS = {
   ),
   facebook: configuredUrl(import.meta.env.VITE_FACEBOOK_URL, SOCIAL_FALLBACKS.facebook),
   linkedinName: "Pranay Traders",
-  exportPorts: [
-    "Visakhapatnam Port (INVTZ)",
-    "Krishnapatnam Port (INKRI)",
-    "Kakinada Port (INKAK)",
-    "Chennai Port (INMAA)",
-  ],
   mapsEmbed:
     "https://www.google.com/maps?q=Andhra+Pradesh,+India&output=embed",
 } as const;
