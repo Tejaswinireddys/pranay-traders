@@ -3,6 +3,11 @@
   "outputDirectory": "dist/public",
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://pranaytraders.com/",
+      "permanent": true
+    },
+    {
       "source": "/exports/:path*",
       "destination": "https://pranaytraders.com/",
       "permanent": true
