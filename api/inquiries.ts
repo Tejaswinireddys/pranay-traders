@@ -59,7 +59,15 @@ function overLimit(ip: string): boolean {
 const reply = (status: number, message: string) =>
   Response.json({ message }, { status });
 
-export async function POST(request: Request): Promise<Response> {
+/**
+ * `later` keeps work running after the buyer has their answer. With it, the
+ * script is asked only to save the row first, and to send the emails afterwards.
+ * Vercel has no such option here, so there the buyer waits for both.
+ */
+export async function handleInquiry(
+  request: Request,
+  later?: (work: Promise<unknown>) => void,
+): Promise<Response> {
   const origin = request.headers.get("origin");
   const host =
     request.headers.get("x-forwarded-host") ?? request.headers.get("host");
@@ -95,27 +103,45 @@ export async function POST(request: Request): Promise<Response> {
     return reply(429, "Too many requests. Please try again later.");
 
   const { website: _website, ...inquiry } = parsed.data;
+  const ask = (saveOnly: boolean) =>
+    askScript(url, { ...inquiry, secret, ...(saveOnly && { saveOnly }) });
+
+  const failure = await ask(Boolean(later));
+  if (failure) {
+    console.error("Quote request was not saved:", failure);
+    return reply(502, "The request could not be sent.");
+  }
+  later?.(
+    (async () => {
+      let problem = await ask(false);
+      // After a timeout the script may still be working, so asking again could
+      // send everything twice.
+      if (problem && problem !== TIMED_OUT) problem = await ask(false);
+      if (problem) console.error("Quote request saved, not emailed:", problem);
+    })(),
+  );
+  return reply(201, "Sent.");
+}
+
+export const POST = (request: Request) => handleInquiry(request);
+
+const TIMED_OUT = "TimeoutError";
+
+/** Returns what went wrong, or null when the script did as it was asked. */
+async function askScript(url: string, data: object): Promise<string | null> {
   try {
     // Apps Script answers through a redirect, which fetch follows.
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...inquiry, secret }),
+      body: JSON.stringify(data),
       signal: AbortSignal.timeout(SCRIPT_TIMEOUT_MS),
     });
     // Google sends an HTML page, often with status 200, when the script can't run.
     const result = await response.json().catch(() => null);
-    if (result?.ok !== true) {
-      console.error(
-        "Quote request was not saved:",
-        response.status,
-        result?.error ?? "no valid answer from the script",
-      );
-      return reply(502, "The request could not be sent.");
-    }
+    if (result?.ok === true) return null;
+    return `${response.status} ${result?.error ?? "no valid answer from the script"}`;
   } catch (error) {
-    console.error("Quote request was not saved:", (error as Error).name);
-    return reply(502, "The request could not be sent.");
+    return (error as Error).name;
   }
-  return reply(201, "Sent.");
 }

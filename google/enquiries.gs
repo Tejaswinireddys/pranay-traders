@@ -23,6 +23,10 @@ const FIELDS = [
   "orderType", "product", "name", "phone", "email", "quantity", "location", "message",
 ];
 const EMAILED_COLUMN = HEADERS.indexOf("Emailed") + 1;
+// Stays in the row if the emails are never attempted.
+const NOT_EMAILED = "NO - not sent yet";
+// Also starts with NO, so a row that gets stuck here still shows as a problem.
+const EMAILING = "NO - sending now";
 const REF_COLUMN = HEADERS.indexOf("Ref") + 1;
 const REPEAT_WINDOW_MS = 60 * 60 * 1000;
 // One of the tracking columns, found by its heading. Tracking.gs adds it.
@@ -80,8 +84,22 @@ function doPost(event) {
     return respond_({ ok: false, error: "save" });
   }
 
+  // The website asks for this first, so the buyer isn't kept waiting for the
+  // emails. It then sends the same enquiry again without it, and save_ finds the
+  // row that is already there.
+  if (data.saveOnly) return respond_({ ok: true });
+
+  let mine;
+  try {
+    mine = claimEmail_(saved.ref);
+  } catch (error) {
+    // Nothing was sent, so the website may safely ask again.
+    console.error("Enquiry saved but not emailed yet: " + error);
+    return respond_({ ok: false, error: "busy" });
+  }
+
   // The enquiry is safe from here on, so a failed email must not fail the request.
-  if (!saved.emailed) {
+  if (mine) {
     let status = "Yes";
     try {
       email_(data, saved.url);
@@ -114,19 +132,19 @@ function save_(data) {
     // A buyer who presses Send again after a slow reply should not make a second row.
     const digest = hash_(JSON.stringify(values));
     const earlier = findRepeat_(sheet, digest);
-    if (earlier) return { ref: earlier.ref, emailed: earlier.emailed, url };
+    if (earlier) return { ref: earlier, url };
 
     const now = new Date();
     const ref = digest + "-" + now.getTime().toString(36);
     const range = nextRow_(sheet);
-    range.setValues([[now].concat(values.map(asText_), ["", asText_(ref)])]);
+    range.setValues([[now].concat(values.map(asText_), [NOT_EMAILED, asText_(ref)])]);
     SpreadsheetApp.flush();
     if (range.getFormulas()[0].join("")) {
       range.clearContent();
       throw new Error("a value was read as a formula");
     }
     startTracking_(sheet, range);
-    return { ref, emailed: false, url };
+    return { ref, url };
   } finally {
     lock.releaseLock();
   }
@@ -155,14 +173,32 @@ function findRepeat_(sheet, digest) {
     const [rowDigest, time] = String(row[REF_COLUMN - 1]).split("-");
     return rowDigest === digest && Date.now() - parseInt(time, 36) < REPEAT_WINDOW_MS;
   });
-  if (!match) return null;
-  return { ref: String(match[REF_COLUMN - 1]), emailed: match[EMAILED_COLUMN - 1] === "Yes" };
+  return match ? String(match[REF_COLUMN - 1]) : null;
 }
 
 /** Looks the row up again, because someone may have sorted the sheet meanwhile. */
 function rowOf_(sheet, ref) {
   const refs = sheet.getRange(1, REF_COLUMN, sheet.getLastRow(), 1).getValues();
   return refs.findIndex((row) => row[0] === ref) + 1;
+}
+
+/** Decides under the lock, so the same enquiry arriving twice is emailed once. */
+function claimEmail_(ref) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = enquirySheet_();
+    const row = rowOf_(sheet, ref);
+    // A row deleted meanwhile can't be claimed, but the enquiry must still reach us.
+    if (row < 2) return true;
+    const cell = sheet.getRange(row, EMAILED_COLUMN);
+    if (cell.getValue() === "Yes" || cell.getValue() === EMAILING) return false;
+    cell.setValue(EMAILING);
+    SpreadsheetApp.flush();
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function markEmailed_(ref, status) {

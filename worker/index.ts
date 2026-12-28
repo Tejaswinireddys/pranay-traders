@@ -1,4 +1,8 @@
-import { POST } from "../api/inquiries";
+import { handleInquiry } from "../api/inquiries";
+
+interface Context {
+  waitUntil(work: Promise<unknown>): void;
+}
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -23,8 +27,11 @@ async function video(request: Request, env: Env): Promise<Response> {
   const data = await full.arrayBuffer();
   const size = data.byteLength;
   // "bytes=-500" asks for the last 500 bytes.
-  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
-  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  const start = range[1]
+    ? Number(range[1])
+    : Math.max(0, size - Number(range[2]));
+  const end =
+    range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
   if (start > end || start >= size) {
     headers.delete("Content-Length");
     headers.set("Content-Range", `bytes */${size}`);
@@ -39,7 +46,7 @@ async function video(request: Request, env: Env): Promise<Response> {
 // in "run_worker_first" in wrangler.jsonc: the quote form and the videos. A new
 // route has to be added there too.
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, context: Context): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname.endsWith(".mp4")) return video(request, env);
     if (pathname !== "/api/inquiries") return env.ASSETS.fetch(request);
@@ -57,6 +64,8 @@ export default {
       "x-forwarded-for",
       request.headers.get("cf-connecting-ip") ?? "",
     );
-    return POST(new Request(request, { headers }));
+    return handleInquiry(new Request(request, { headers }), (work) =>
+      context.waitUntil(work),
+    );
   },
 };
