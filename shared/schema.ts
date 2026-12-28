@@ -59,12 +59,19 @@ export const inquiries = sqliteTable("inquiries", {
 export const insertInquirySchema = createInsertSchema(inquiries)
   .omit({ id: true, createdAt: true })
   .extend({
-    name: z.string().min(2, "Please enter your name"),
-    phone: z.string().min(6, "Please enter a valid phone number"),
+    name: z.string().trim().min(2, "Please enter your name"),
+    // Blank is allowed for general messages that give an email instead.
+    phone: z
+      .string()
+      .trim()
+      .max(40)
+      .refine((s) => !s || /^(\D*\d){7,15}\D*$/.test(s), {
+        message: "Please enter a valid phone number",
+      }),
     email: z.string().email("Enter a valid email").optional().or(z.literal("")),
     quantity: z.string().optional().or(z.literal("")),
     location: z.string().optional().or(z.literal("")),
-    message: z.string().min(2, "Please enter a message"),
+    message: z.string().trim().min(2, "Please enter a message"),
   });
 
 export type InsertInquiry = z.infer<typeof insertInquirySchema>;

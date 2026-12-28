@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SACK_BLUR } from "@/lib/photos";
 import { useReducedMotion, useSectionProgress } from "./scroll";
 
 // Frames exported from /media/charcoal-inspection-clip.mp4 at 6 per second.
@@ -118,7 +119,10 @@ export function SackPour() {
               role="img"
               aria-label="Two workers empty a sack of hardwood charcoal onto the yard floor"
               className="h-full w-full object-cover md:h-[calc(100svh-8rem)] md:w-auto md:rounded-2xl"
-              style={{ aspectRatio: "478 / 850" }}
+              style={{
+                aspectRatio: "478 / 850",
+                background: `url("${SACK_BLUR}") center / cover`,
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent md:hidden" />
           </div>

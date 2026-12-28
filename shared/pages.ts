@@ -42,7 +42,7 @@ export const PAGES: Record<string, PageMeta> = {
       "Stock arrivals, bulk dispatches and seasonal supply announcements from the Pranay Traders charcoal trade desk.",
   },
   "/contact": {
-    title: "Request a Charcoal Quote | Pranay Traders",
+    title: "Request a Charcoal Quote or Ask a Question | Pranay Traders",
     description:
       "Request a domestic truckload or export container quote for hardwood charcoal. Share your grade, volume and destination by form, WhatsApp, phone or email.",
   },

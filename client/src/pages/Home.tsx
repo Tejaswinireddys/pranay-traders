@@ -9,40 +9,33 @@ import { BUSINESS, whatsappLink } from "@/lib/business";
 import { GRADES } from "@/lib/grades";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
-import heroImg from "@/assets/hero.jpg";
-import prodWood from "@/assets/prod_wood.jpg";
-import yardSacksOpenWide from "@/assets/yard_sacks_open_wide.jpg";
-import prodBbq from "@/assets/prod_bbq.jpg";
-import prodIndustrial from "@/assets/prod_industrial.jpg";
-import galWood from "@/assets/gal_wood.jpg";
-import yardSackEmptied from "@/assets/yard_sack_emptied.jpg";
-import yardSacksOpen from "@/assets/yard_sacks_open.jpg";
-import galTruck from "@/assets/gal_truck.jpg";
+import { PHOTOS } from "@/lib/photos";
+import { Photo, screenSrc } from "@/components/Photo";
 
 const PRODUCTS = [
   {
     id: GRADES.lump.id,
     title: GRADES.lump.name,
     desc: "Dense natural hardwood lump charcoal with strong carbonization, steady heat output, and low ash residue.",
-    img: prodWood,
+    img: PHOTOS.prodWood,
   },
   {
     id: GRADES.export.id,
     title: GRADES.export.name,
     desc: "Thick, screened hardwood logs with minimal dust and crisp metallic density for overseas importers and bulk contracts.",
-    img: prodIndustrial,
+    img: PHOTOS.prodIndustrial,
   },
   {
     id: GRADES.bbq.id,
     title: GRADES.bbq.name,
     desc: "Long-burning, low-spark charcoal graded for tandoor kitchens, steakhouses, hotels, and commercial grills.",
-    img: prodBbq,
+    img: PHOTOS.prodBbq,
   },
   {
     id: GRADES.bags.id,
     title: GRADES.bags.name,
     desc: "Packed in heavy-duty PP woven, jute, or Kraft paper bags in 5 kg to 50 kg weights with private-label options.",
-    img: yardSacksOpenWide,
+    img: PHOTOS.yardSacksOpenWide,
   },
 ];
 
@@ -57,25 +50,25 @@ const STEPS = [
   {
     title: "Hardwood in",
     desc: "Dense, seasoned hardwood sourced directly from Andhra Pradesh yards without chemical binders or fillers.",
-    img: galWood,
+    img: PHOTOS.galWood,
     alt: "Stacked hardwood logs at a timber yard",
   },
   {
     title: "Charcoal out",
     desc: "Sacks are emptied out in the yard so pieces can be checked for metallic ring, clean fracture, and unburnt wood.",
-    img: yardSackEmptied,
+    img: PHOTOS.yardSackEmptied,
     alt: "Two workers emptying a jute sack of charcoal onto a sheet in the yard",
   },
   {
     title: "Screened and bagged",
     desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging for hospitality or export.",
-    img: yardSacksOpen,
+    img: PHOTOS.yardSacksOpen,
     alt: "Open jute sacks filled with hardwood charcoal",
   },
   {
     title: "Weighed and loaded",
     desc: "Stock is moisture-checked, weighed on calibrated scales, and loaded cleanly into trucks or containers.",
-    img: galTruck,
+    img: PHOTOS.galTruck,
     alt: "Workers loading charcoal sacks onto a truck",
   },
 ];
@@ -105,12 +98,13 @@ function Hero() {
 
   return (
     <section className="relative isolate flex min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex-col overflow-hidden bg-[#090706] text-white">
-      <img
-        src={heroImg}
+      <Photo
+        photo={PHOTOS.hero}
+        screen
         alt="Hardwood charcoal glowing in a bed of embers"
         className="absolute inset-x-0 bottom-0 h-[66%] w-full object-cover md:h-full"
       />
-      {!reduced && <EmberCanvas src={heroImg} paused={paused} />}
+      {!reduced && <EmberCanvas src={screenSrc(PHOTOS.hero)} paused={paused} />}
       <div className="absolute inset-0 bg-gradient-to-b from-[#090706] via-[#090706]/60 to-transparent md:bg-gradient-to-r md:from-[#090706]/90 md:via-[#090706]/45" />
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-6 pt-10 sm:px-6 md:pt-[7vh] lg:px-8">
@@ -212,8 +206,8 @@ export default function Home() {
               data-testid={`card-product-${p.title}`}
               className="group relative isolate flex min-h-72 items-end overflow-hidden rounded-xl text-white transition-[flex-grow] duration-700 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none lg:min-w-0 lg:flex-1 lg:hover:grow-[2] lg:focus-visible:grow-[2]"
             >
-              <img
-                src={p.img}
+              <Photo
+                photo={p.img}
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 -z-10 h-full w-full object-cover"
@@ -296,8 +290,9 @@ export default function Home() {
 
       {/* CTA */}
       <section className="relative isolate overflow-hidden bg-[#090706] text-white">
-        <img
-          src={heroImg}
+        <Photo
+          photo={PHOTOS.hero}
+          screen
           alt=""
           loading="lazy"
           className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60"

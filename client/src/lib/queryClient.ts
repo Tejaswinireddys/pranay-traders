@@ -74,6 +74,8 @@ export const queryClient = new QueryClient({
     },
     mutations: {
       retry: false,
+      // Fail at once when offline. The default waits silently for a connection.
+      networkMode: "always",
     },
   },
 });

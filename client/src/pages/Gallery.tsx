@@ -3,43 +3,39 @@ import { useQuery } from "@tanstack/react-query";
 import type { GalleryItem } from "@shared/schema";
 import { HAS_API } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Photo } from "@/components/Photo";
+import { PHOTOS, type PhotoData } from "@/lib/photos";
 import { X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
-import yardPile from "@/assets/yard_pile.jpg";
-import yardSacksFilled from "@/assets/yard_sacks_filled.jpg";
-import yardSacksOpen from "@/assets/yard_sacks_open.jpg";
-import yardSackEmptied from "@/assets/yard_sack_emptied.jpg";
-import galWood from "@/assets/gal_wood.jpg";
-import prodIndustrial from "@/assets/prod_industrial.jpg";
 
 // Balanced 6-card (3x2) showcase grid of charcoal stock and yard work.
 const DEFAULTS = [
   {
-    img: prodIndustrial,
+    img: PHOTOS.prodIndustrial,
     caption: "Export-grade dense cylindrical hardwood charcoal",
     category: "Export Grade",
   },
   {
-    img: yardPile,
+    img: PHOTOS.yardPile,
     caption: "Hardwood lump charcoal spread on jute in the yard",
     category: "Lump Charcoal",
   },
   {
-    img: yardSackEmptied,
+    img: PHOTOS.yardSackEmptied,
     caption: "A sack emptied out so the pieces can be checked",
     category: "Yard Check",
   },
   {
-    img: yardSacksFilled,
+    img: PHOTOS.yardSacksFilled,
     caption: "Filled jute sacks lined up in the yard",
     category: "Yard Stock",
   },
   {
-    img: yardSacksOpen,
+    img: PHOTOS.yardSacksOpen,
     caption: "Jute sacks filled with hardwood charcoal",
     category: "Packaging",
   },
   {
-    img: galWood,
+    img: PHOTOS.galWood,
     caption: "Seasoned hardwood timber raw material",
     category: "Raw Material",
   },
@@ -49,21 +45,42 @@ const DEFAULTS = [
 const YARD_CLIPS = [
   {
     src: "/media/yard-open-sacks.mp4",
-    poster: yardSacksOpen,
+    photo: PHOTOS.yardSacksOpen,
     title: "Open sacks, up close",
     desc: "A walk past filled jute sacks, showing the size and shape of the pieces inside.",
   },
   {
     src: "/media/yard-sack-emptied.mp4",
-    poster: yardSackEmptied,
+    photo: PHOTOS.yardSackEmptied,
     title: "One sack, emptied out",
     desc: "A full sack tipped onto a sheet so every piece can be seen, not only the top layer.",
   },
 ];
 
-/** Pulses until the photo has loaded, then fades it in. */
-function TileImage({ src, alt }: { src: string; alt: string }) {
+const largest = (photo: PhotoData) => photo.files[photo.files.length - 1][1];
+
+/** Our own photos show a blurred preview first. Uploaded ones pulse instead. */
+function TileImage({
+  src,
+  alt,
+  lazy,
+}: {
+  src: string | PhotoData;
+  alt: string;
+  lazy: boolean;
+}) {
   const [loaded, setLoaded] = useState(false);
+  if (typeof src !== "string") {
+    return (
+      <Photo
+        photo={src}
+        alt={alt}
+        loading={lazy ? "lazy" : "eager"}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="relative h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+    );
+  }
   return (
     <>
       {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
@@ -118,8 +135,9 @@ export default function Gallery() {
   return (
     <div>
       <section className="relative overflow-hidden border-b border-border bg-black">
-        <img
-          src={yardPile}
+        <Photo
+          photo={PHOTOS.yardPile}
+          screen
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -132,8 +150,8 @@ export default function Gallery() {
             Our charcoal stock, grading &amp; handling
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
-            Charcoal grades, filled sacks and yard checks from our Andhra Pradesh
-            supply network.
+            Charcoal grades, filled sacks and yard checks from our Andhra
+            Pradesh supply network.
           </p>
         </div>
       </section>
@@ -157,6 +175,7 @@ export default function Gallery() {
                 <TileImage
                   src={item.img}
                   alt={item.caption || "Charcoal gallery image"}
+                  lazy={i > 0}
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4 pt-12">
                   {item.category && (
@@ -194,7 +213,7 @@ export default function Gallery() {
             <div className="flex justify-center lg:col-span-3">
               <video
                 src="/media/charcoal-inspection-clip.mp4"
-                poster={prodIndustrial}
+                poster={largest(PHOTOS.prodIndustrial)}
                 controls
                 playsInline
                 preload="metadata"
@@ -212,7 +231,7 @@ export default function Gallery() {
             >
               <video
                 src={clip.src}
-                poster={clip.poster}
+                poster={largest(clip.photo)}
                 aria-label={clip.title}
                 controls
                 muted
@@ -276,7 +295,11 @@ export default function Gallery() {
           )}
 
           <img
-            src={activeItem.img}
+            src={
+              typeof activeItem.img === "string"
+                ? activeItem.img
+                : largest(activeItem.img)
+            }
             alt={activeItem.caption || "Enlarged gallery image"}
             className="max-h-[80vh] max-w-[90vw] rounded-lg object-contain"
             onClick={(e) => e.stopPropagation()}

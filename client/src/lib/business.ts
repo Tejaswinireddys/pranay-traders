@@ -60,9 +60,10 @@ export function whatsappLink(message?: string) {
 }
 
 export function mailtoLink(to: string, subject?: string, body?: string) {
-  const params = new URLSearchParams();
-  if (subject) params.set("subject", subject);
-  if (body) params.set("body", body);
-  const qs = params.toString();
-  return qs ? `mailto:${to}?${qs}` : `mailto:${to}`;
+  // Mail apps show "+" literally, so spaces must be %20 (URLSearchParams uses "+").
+  const encode = (s: string) => encodeURIComponent(s.replace(/\r?\n/g, "\r\n"));
+  const parts: string[] = [];
+  if (subject) parts.push(`subject=${encode(subject)}`);
+  if (body) parts.push(`body=${encode(body)}`);
+  return parts.length ? `mailto:${to}?${parts.join("&")}` : `mailto:${to}`;
 }

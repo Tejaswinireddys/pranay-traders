@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NOT_FOUND, PAGES, SITE_URL, type PageMeta } from "../shared/pages";
 
@@ -67,6 +67,34 @@ function withMeta(
   return html;
 }
 
+// The photo that fills the top of a page. Without a preload the browser only
+// finds it after the page's code has run. It is left at normal priority so it
+// does not hold up that code, and the text, on a slow connection. The gallery banner is
+// left out because it is large enough to delay the text anyway.
+const TOP_PHOTOS: Record<string, string> = {
+  "/": "hero",
+};
+
+/** Same file choice as screenSrc in client/src/components/Photo.tsx. */
+function preloadTags(files: string[], photo: string): string {
+  const sizes = files
+    .map((file) => ({
+      file,
+      width: Number(file.match(new RegExp(`^${photo}-(\\d+)-.*\\.webp$`))?.[1]),
+    }))
+    .filter(({ width }) => width)
+    .sort((a, b) => a.width - b.width);
+  const large = sizes[sizes.length - 1];
+  if (!large) throw new Error(`No built files for the ${photo} photo`);
+  const small = sizes.find(({ width }) => width >= 800) ?? large;
+  const tag = (file: string, media: string) =>
+    `    <link rel="preload" as="image" type="image/webp" href="/assets/${file}" media="${media}" />\n`;
+  return (
+    tag(small.file, "(max-width: 800px)") +
+    tag(large.file, "not all and (max-width: 800px)")
+  );
+}
+
 /**
  * Writes one HTML file per page so crawlers and link previews see the right
  * title without running JavaScript, and a 404.html that static hosts serve
@@ -74,9 +102,16 @@ function withMeta(
  */
 export async function prerenderMeta(outDir: string) {
   const template = await readFile(path.join(outDir, "index.html"), "utf-8");
+  const assets = await readdir(path.join(outDir, "assets"));
   for (const [route, meta] of Object.entries(PAGES)) {
     const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
-    await writeFile(path.join(outDir, file), withMeta(template, route, meta));
+    let html = withMeta(template, route, meta);
+    if (TOP_PHOTOS[route])
+      html = html.replace(
+        "</head>",
+        () => `${preloadTags(assets, TOP_PHOTOS[route])}  </head>`,
+      );
+    await writeFile(path.join(outDir, file), html);
   }
   await writeFile(
     path.join(outDir, "404.html"),

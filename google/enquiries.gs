@@ -142,7 +142,8 @@ function email_(data, url) {
   const message = {
     to: INBOX,
     name: "Pranay Traders website",
-    subject: "Charcoal quote request from " + data.name,
+    // One fixed prefix, so a single Gmail filter catches every enquiry.
+    subject: "[Website enquiry] " + kind_(data) + ": " + data.name,
     body: [
       line("Name / company", data.name),
       line("Phone / WhatsApp", data.phone),
@@ -159,6 +160,12 @@ function email_(data, url) {
   };
   if (data.email) message.replyTo = data.email;
   MailApp.sendEmail(message);
+}
+
+/** Quotes come with a product. For anything else, orderType says what it is about. */
+function kind_(data) {
+  if (!data.product) return data.orderType || "Message";
+  return /^Export/.test(data.orderType) ? "Export quote" : "Domestic quote";
 }
 
 function enquirySheet_() {

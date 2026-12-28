@@ -9,9 +9,8 @@ import {
   Eye,
   ArrowRight,
 } from "lucide-react";
-import yardSacksFilled from "@/assets/yard_sacks_filled.jpg";
-import yardSacksOpen from "@/assets/yard_sacks_open.jpg";
-import galWood from "@/assets/gal_wood.jpg";
+import { PHOTOS } from "@/lib/photos";
+import { Photo } from "@/components/Photo";
 
 const OPERATING_PRINCIPLES = [
   {
@@ -98,25 +97,24 @@ export default function About() {
 
           {/* Eager-loaded images prevent blank dark boxes above the fold */}
           <div className="grid grid-cols-2 gap-4">
-            <img
-              src={yardSacksFilled}
+            <Photo
+              photo={PHOTOS.yardSacksFilled}
               alt="Rows of filled jute sacks standing in the charcoal yard"
               loading="eager"
-              decoding="sync"
               className="col-span-2 aspect-[16/10] w-full rounded-xl border border-card-border bg-muted/20 object-cover shadow-md"
             />
-            <img
-              src={galWood}
+            <Photo
+              photo={PHOTOS.galWood}
+              sizes="(max-width: 1024px) 50vw, 25vw"
               alt="Seasoned hardwood logs"
               loading="eager"
-              decoding="sync"
               className="aspect-square w-full rounded-xl border border-card-border bg-muted/20 object-cover shadow-md"
             />
-            <img
-              src={yardSacksOpen}
+            <Photo
+              photo={PHOTOS.yardSacksOpen}
+              sizes="(max-width: 1024px) 50vw, 25vw"
               alt="Open jute sacks filled with hardwood charcoal"
               loading="eager"
-              decoding="sync"
               className="aspect-square w-full rounded-xl border border-card-border bg-muted/20 object-cover shadow-md"
             />
           </div>

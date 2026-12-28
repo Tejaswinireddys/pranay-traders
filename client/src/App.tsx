@@ -1,6 +1,6 @@
 import { Switch, Route, Router, useLocation } from "wouter";
 import { useLocationProperty } from "wouter/use-browser-location";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -15,8 +15,10 @@ import Exports from "@/pages/Exports";
 import Gallery from "@/pages/Gallery";
 import Updates from "@/pages/Updates";
 import Contact from "@/pages/Contact";
-import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
+
+// Only the owner opens this page, so buyers do not download its code.
+const Admin = lazy(() => import("@/pages/Admin"));
 
 /** Starts each page at the top, or at the section named in the link. */
 function ScrollToTarget() {
@@ -55,7 +57,11 @@ function AppRouter() {
         <Route path="/gallery" component={Gallery} />
         <Route path="/updates" component={Updates} />
         <Route path="/contact" component={Contact} />
-        <Route path="/admin" component={Admin} />
+        <Route path="/admin">
+          <Suspense fallback={<div className="min-h-svh" />}>
+            <Admin />
+          </Suspense>
+        </Route>
         <Route component={NotFound} />
       </Switch>
     </Layout>

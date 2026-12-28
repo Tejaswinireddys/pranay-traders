@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createQuad, loadImage, NOISE_GLSL, type Quad } from "./gl";
+import { Photo, screenSrc } from "@/components/Photo";
+import type { PhotoData } from "@/lib/photos";
 import { useReducedMotion, useSectionProgress } from "./scroll";
 
 // Each photo burns away along an ember edge to uncover the next one.
@@ -29,7 +31,7 @@ void main(){
 export interface BurnStep {
   title: string;
   desc: string;
-  img: string;
+  img: PhotoData;
   alt: string;
 }
 
@@ -49,7 +51,7 @@ function StepList({ heading, steps }: { heading: string; steps: BurnStep[] }) {
       <ol className="mt-10 grid gap-8 sm:grid-cols-2">
         {steps.map((s) => (
           <li key={s.title}>
-            <img src={s.img} alt={s.alt} loading="lazy" className="aspect-[3/2] w-full rounded-xl object-cover" />
+            <Photo photo={s.img} alt={s.alt} loading="lazy" className="aspect-[3/2] w-full rounded-xl object-cover" />
             <h3 className="mt-4 font-display text-xl font-bold">{s.title}</h3>
             <p className="mt-1.5 max-w-prose text-muted-foreground">{s.desc}</p>
           </li>
@@ -87,7 +89,7 @@ function PinnedSteps({ heading, steps }: { heading: string; steps: BurnStep[] })
     const start = async () => {
       quad = createQuad(canvas, FRAGMENT);
       if (!quad) return;
-      const images = await Promise.all(steps.map((s) => loadImage(s.img)));
+      const images = await Promise.all(steps.map((s) => loadImage(screenSrc(s.img))));
       if (dead) return;
       const q = quad;
       const textures = images.map((i) => q.texture(i));
@@ -143,9 +145,10 @@ function PinnedSteps({ heading, steps }: { heading: string; steps: BurnStep[] })
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         {steps.map((s, i) => (
-          <img
+          <Photo
             key={s.title}
-            src={s.img}
+            photo={s.img}
+            screen
             alt={s.alt}
             aria-hidden={i !== active}
             loading="lazy"

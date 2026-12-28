@@ -11,17 +11,15 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
-import prodWood from "@/assets/prod_wood.jpg";
-import yardSacksOpenWide from "@/assets/yard_sacks_open_wide.jpg";
-import prodBbq from "@/assets/prod_bbq.jpg";
-import prodIndustrial from "@/assets/prod_industrial.jpg";
+import { PHOTOS } from "@/lib/photos";
+import { Photo } from "@/components/Photo";
 
 const PRODUCTS = [
   {
     id: GRADES.lump.id,
     icon: Flame,
     title: GRADES.lump.name,
-    img: prodWood,
+    img: PHOTOS.prodWood,
     desc: "Natural dense hardwood lump charcoal produced with zero chemical binders or additives. Screened for clean fracture, reliable ignition, and sustained heat.",
     specs: [
       {
@@ -50,7 +48,7 @@ const PRODUCTS = [
     id: GRADES.export.id,
     icon: Factory,
     title: GRADES.export.name,
-    img: prodIndustrial,
+    img: PHOTOS.prodIndustrial,
     desc: "Thick, high-density cylindrical hardwood charcoal logs built for international container importers, metallurgical/industrial applications, and high-volume contracts.",
     specs: [
       {
@@ -87,7 +85,7 @@ const PRODUCTS = [
     id: GRADES.bbq.id,
     icon: Utensils,
     title: GRADES.bbq.name,
-    img: prodBbq,
+    img: PHOTOS.prodBbq,
     desc: "Uniform, long-burning hardwood coals selected for hotels, tandoor kitchens, steakhouses, and commercial barbecue distributors requiring steady service heat.",
     specs: [
       {
@@ -116,7 +114,7 @@ const PRODUCTS = [
     id: GRADES.bags.id,
     icon: Boxes,
     title: GRADES.bags.name,
-    img: yardSacksOpenWide,
+    img: PHOTOS.yardSacksOpenWide,
     desc: "Charcoal packed to specification in sturdy woven polypropylene, jute, or laminated Kraft sacks for regional wholesalers, retail chains, and overseas private-label buyers.",
     specs: [
       {
@@ -176,8 +174,9 @@ export default function Products() {
           >
             <div className={i % 2 === 1 ? "lg:order-2" : ""}>
               <div className="overflow-hidden rounded-2xl border border-card-border bg-muted/20 shadow-lg">
-                <img
-                  src={p.img}
+                <Photo
+                  photo={p.img}
+                  loading={i === 0 ? "eager" : "lazy"}
                   alt={p.title}
                   className="aspect-[4/3] w-full object-cover"
                 />

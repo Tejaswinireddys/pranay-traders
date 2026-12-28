@@ -49,6 +49,10 @@ cd client/public/media
 ffmpeg -i charcoal-inspection-clip.mp4 -vf "fps=6,scale=478:850" -c:v libwebp -quality 62 sack/%03d.webp
 ```
 
+## Photos
+
+Put a new photo in `client/src/assets/`, add its name to `script/photos.py`, and run `python3 script/photos.py` (needs Pillow). It writes the web-sized copies and the blurred previews that show while a photo loads. Use them through the `Photo` component.
+
 ## Page titles and static hosting
 
 `shared/pages.ts` holds each page's title and description. The build writes one HTML file per page from it, plus a `404.html`. Add new pages there as well as in `client/src/App.tsx`.
@@ -65,6 +69,8 @@ Setup, signed in to Google as the account that should own the sheet:
 2. Run `setup` once and approve access. The execution log prints the secret.
 3. Deploy > New deployment > Web app, with "Execute as: Me" and "Who has access: Anyone".
 4. In Vercel, set `INQUIRY_SCRIPT_URL` (the web app URL ending in `/exec`) and `INQUIRY_SCRIPT_SECRET`, then redeploy.
+
+The "Something else" tab of the form sends messages that are not quote requests. Their "Order type" is the topic (Question, Existing order, Supplier or service offer, Job, Something else) and the product, quantity and destination stay blank.
 
 Do not rename the "Enquiries" tab or move its columns. Extra columns to the right are fine. To replace the secret, delete `SECRET` under Project Settings > Script Properties, run `setup` again, and update Vercel.
 

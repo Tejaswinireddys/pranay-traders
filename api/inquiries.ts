@@ -19,18 +19,28 @@ const oneLine = (max: number) =>
     .max(max)
     .transform((s) => s.replace(/\s+/g, " "));
 
-const inquirySchema = z.object({
-  name: oneLine(120).pipe(z.string().min(2)),
-  phone: oneLine(40).pipe(z.string().min(6)),
-  email: z.string().trim().max(200).email().or(z.literal("")).nullish(),
-  quantity: oneLine(120).nullish(),
-  location: oneLine(200).nullish(),
-  orderType: oneLine(80).nullish(),
-  product: oneLine(120).nullish(),
-  message: z.string().trim().min(2).max(5000),
-  // Hidden from people. Only bots fill it in.
-  website: z.string().max(0).nullish(),
-});
+const inquirySchema = z
+  .object({
+    name: oneLine(120).pipe(z.string().min(2)),
+    // Seven to fifteen digits, in any format. Blank only if there is an email.
+    phone: oneLine(40)
+      .pipe(
+        z
+          .string()
+          .regex(/^(\D*\d){7,15}\D*$/)
+          .or(z.literal("")),
+      )
+      .nullish(),
+    email: z.string().trim().max(200).email().or(z.literal("")).nullish(),
+    quantity: oneLine(120).nullish(),
+    location: oneLine(200).nullish(),
+    orderType: oneLine(80).nullish(),
+    product: oneLine(120).nullish(),
+    message: z.string().trim().min(2).max(5000),
+    // Hidden from people. Only bots fill it in.
+    website: z.string().max(0).nullish(),
+  })
+  .refine((d) => d.phone || d.email);
 
 // Per instance, so a brake on casual abuse rather than a hard limit.
 const recent = new Map<string, number[]>();
