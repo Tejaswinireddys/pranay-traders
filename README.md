@@ -11,6 +11,7 @@ A modern, mobile-friendly business website for **Pranay Traders**, a wood charco
   - View customer inquiries submitted from the contact form
 - **Product inquiry form** + **WhatsApp** quick inquiry button
 - **Social links** (LinkedIn, Instagram) and Google Maps location
+- **Scroll-driven homepage**: live ember hero, scroll-to-pour yard clip, and photos that burn into the next step (`client/src/components/motion`). Falls back to still images and a normal video player under reduced motion or without WebGL
 - SEO-optimized metadata, dark/light theme, fast-loading optimized images
 
 ## Tech Stack
@@ -37,6 +38,15 @@ npx drizzle-kit push
 ```bash
 npm run build
 NODE_ENV=production node dist/index.cjs
+```
+
+## Yard clip frames
+
+The scroll-to-pour section plays `client/public/media/sack/*.webp`. After replacing the clip, export the frames again and update `FRAME_COUNT` in `SackPour.tsx`:
+
+```bash
+cd client/public/media
+ffmpeg -i charcoal-inspection-clip.mp4 -vf "fps=6,scale=478:850" -c:v libwebp -quality 62 sack/%03d.webp
 ```
 
 ## Admin Access
