@@ -4,14 +4,14 @@ import type { GalleryItem } from "@shared/schema";
 import { HAS_API } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
-import galWarehouse from "@/assets/gal_warehouse.jpg";
-import galPacking from "@/assets/gal_packing.jpg";
+import yardPile from "@/assets/yard_pile.jpg";
+import yardSacksFilled from "@/assets/yard_sacks_filled.jpg";
+import yardSacksOpen from "@/assets/yard_sacks_open.jpg";
+import yardSackEmptied from "@/assets/yard_sack_emptied.jpg";
 import galWood from "@/assets/gal_wood.jpg";
-import galQuality from "@/assets/gal_quality.jpg";
-import prodWood from "@/assets/prod_wood.jpg";
 import prodIndustrial from "@/assets/prod_industrial.jpg";
 
-// Balanced 6-card (3x2) showcase grid featuring real cropped charcoal stock & operations.
+// Balanced 6-card (3x2) showcase grid of charcoal stock and yard work.
 const DEFAULTS = [
   {
     img: prodIndustrial,
@@ -19,29 +19,45 @@ const DEFAULTS = [
     category: "Export Grade",
   },
   {
-    img: prodWood,
-    caption: "Screened natural hardwood lump charcoal",
+    img: yardPile,
+    caption: "Hardwood lump charcoal spread on jute in the yard",
     category: "Lump Charcoal",
   },
   {
-    img: galQuality,
-    caption: "Pre-dispatch batch grading and moisture check",
-    category: "Quality Control",
+    img: yardSackEmptied,
+    caption: "A sack emptied out so the pieces can be checked",
+    category: "Yard Check",
   },
   {
-    img: galWarehouse,
-    caption: "Dry warehouse storage for bulk dispatch",
-    category: "Warehouse",
+    img: yardSacksFilled,
+    caption: "Filled jute sacks lined up in the yard",
+    category: "Yard Stock",
   },
   {
-    img: galPacking,
-    caption: "Weighing and packing into heavy-duty woven sacks",
+    img: yardSacksOpen,
+    caption: "Jute sacks filled with hardwood charcoal",
     category: "Packaging",
   },
   {
     img: galWood,
     caption: "Seasoned hardwood timber raw material",
     category: "Raw Material",
+  },
+];
+
+// Silent clips filmed in the yard.
+const YARD_CLIPS = [
+  {
+    src: "/media/yard-open-sacks.mp4",
+    poster: yardSacksOpen,
+    title: "Open sacks, up close",
+    desc: "A walk past filled jute sacks, showing the size and shape of the pieces inside.",
+  },
+  {
+    src: "/media/yard-sack-emptied.mp4",
+    poster: yardSackEmptied,
+    title: "One sack, emptied out",
+    desc: "A full sack tipped onto a sheet so every piece can be seen, not only the top layer.",
   },
 ];
 
@@ -101,17 +117,23 @@ export default function Gallery() {
 
   return (
     <div>
-      <section className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-border bg-black">
+        <img
+          src={yardPile}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/25" />
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <span className="text-sm font-bold uppercase tracking-wider text-primary">
             Operations &amp; Stock Gallery
           </span>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             Our charcoal stock, grading &amp; handling
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Real stock close-ups, batch inspection, and packaging operations
-            from our Andhra Pradesh supply network.
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
+            Charcoal grades, filled sacks and yard checks from our Andhra Pradesh
+            supply network.
           </p>
         </div>
       </section>
@@ -165,8 +187,8 @@ export default function Gallery() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Unmute the clip to hear the crisp metallic clink of fully
-                carbonized, high-density hardwood logs pouring out with minimal
-                dust—a reliable field test experienced charcoal buyers look for.
+                carbonized, high-density hardwood logs pouring out of the sack,
+                a field test experienced charcoal buyers look for.
               </p>
             </div>
             <div className="flex justify-center lg:col-span-3">
@@ -180,6 +202,34 @@ export default function Gallery() {
               />
             </div>
           </div>
+        </div>
+
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {YARD_CLIPS.map((clip) => (
+            <figure
+              key={clip.src}
+              className="overflow-hidden rounded-xl border border-card-border bg-card"
+            >
+              <video
+                src={clip.src}
+                poster={clip.poster}
+                aria-label={clip.title}
+                controls
+                muted
+                playsInline
+                preload="none"
+                className="aspect-video w-full bg-black object-cover"
+              />
+              <figcaption className="p-5">
+                <h3 className="font-display text-lg font-bold text-foreground">
+                  {clip.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {clip.desc}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

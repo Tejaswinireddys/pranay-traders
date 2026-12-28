@@ -11,12 +11,12 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import heroImg from "@/assets/hero.jpg";
 import prodWood from "@/assets/prod_wood.jpg";
-import prodBulk from "@/assets/prod_bulk.jpg";
+import yardSacksOpenWide from "@/assets/yard_sacks_open_wide.jpg";
 import prodBbq from "@/assets/prod_bbq.jpg";
 import prodIndustrial from "@/assets/prod_industrial.jpg";
 import galWood from "@/assets/gal_wood.jpg";
-import galQuality from "@/assets/gal_quality.jpg";
-import galPacking from "@/assets/gal_packing.jpg";
+import yardSackEmptied from "@/assets/yard_sack_emptied.jpg";
+import yardSacksOpen from "@/assets/yard_sacks_open.jpg";
 import galTruck from "@/assets/gal_truck.jpg";
 
 const PRODUCTS = [
@@ -42,7 +42,7 @@ const PRODUCTS = [
     id: GRADES.bags.id,
     title: GRADES.bags.name,
     desc: "Packed in heavy-duty PP woven, jute, or Kraft paper bags in 5 kg to 50 kg weights with private-label options.",
-    img: prodBulk,
+    img: yardSacksOpenWide,
   },
 ];
 
@@ -62,15 +62,15 @@ const STEPS = [
   },
   {
     title: "Charcoal out",
-    desc: "Properly cooled batches checked for metallic ring density, clean fracture, and zero unburnt wood.",
-    img: galQuality,
-    alt: "Hands inspecting pieces of hardwood charcoal",
+    desc: "Sacks are emptied out in the yard so pieces can be checked for metallic ring, clean fracture, and unburnt wood.",
+    img: yardSackEmptied,
+    alt: "Two workers emptying a jute sack of charcoal onto a sheet in the yard",
   },
   {
     title: "Screened and bagged",
     desc: "Lumps are size-graded and sieved to keep dust and fines low before bagging for hospitality or export.",
-    img: galPacking,
-    alt: "Charcoal being packed into a jute sack by hand",
+    img: yardSacksOpen,
+    alt: "Open jute sacks filled with hardwood charcoal",
   },
   {
     title: "Weighed and loaded",

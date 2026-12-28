@@ -29,7 +29,7 @@ export const PAGES: Record<string, PageMeta> = {
   "/gallery": {
     title: "Charcoal Stock & Yard Gallery | Pranay Traders",
     description:
-      "See charcoal grades, batch checks, packing and storage, and watch a full sack of hardwood charcoal being emptied in the yard.",
+      "See charcoal grades, filled jute sacks and yard stock, and watch a full sack of hardwood charcoal being emptied in the yard.",
   },
   "/about": {
     title: "About Us | Pranay Traders, Andhra Pradesh",

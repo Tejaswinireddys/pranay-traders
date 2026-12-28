@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import prodWood from "@/assets/prod_wood.jpg";
-import prodBulk from "@/assets/prod_bulk.jpg";
+import yardSacksOpenWide from "@/assets/yard_sacks_open_wide.jpg";
 import prodBbq from "@/assets/prod_bbq.jpg";
 import prodIndustrial from "@/assets/prod_industrial.jpg";
 
@@ -116,7 +116,7 @@ const PRODUCTS = [
     id: GRADES.bags.id,
     icon: Boxes,
     title: GRADES.bags.name,
-    img: prodBulk,
+    img: yardSacksOpenWide,
     desc: "Charcoal packed to specification in sturdy woven polypropylene, jute, or laminated Kraft sacks for regional wholesalers, retail chains, and overseas private-label buyers.",
     specs: [
       {
