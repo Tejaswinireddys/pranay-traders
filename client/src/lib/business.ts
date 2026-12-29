@@ -27,6 +27,14 @@ export const BUSINESS = {
   tagline: "Graded Hardwood Charcoal, Direct from Andhra Pradesh",
   subTagline: "Full-Truckload Supply Across India",
   location: "Andhra Pradesh, India",
+  hours: "8 am to 9 pm",
+  // Buyers collect from the yard only. Tadipatri is not a pickup point.
+  yard: {
+    town: "Kondapuram",
+    address:
+      "2/67/A, Chowtapalle, West Street, Kondapuram, Andhra Pradesh 516444",
+  },
+  office: { town: "Tadipatri", address: "Andhra Pradesh" },
   phoneDisplay: "+91 99486 82259",
   phoneRaw: "+919948682259",
   whatsapp: "919948682259",

@@ -329,6 +329,12 @@ export default function Contact() {
                             </label>
                           ))}
                         </div>
+                        {pickup && (
+                          <p className="mt-2 text-sm text-muted-foreground">
+                            Collect from {BUSINESS.yard.address}. Open{" "}
+                            {BUSINESS.hours}.
+                          </p>
+                        )}
                       </fieldset>
                     </div>
                   )}
@@ -415,7 +421,7 @@ export default function Contact() {
                             </FormControl>
                             <p className="text-xs text-muted-foreground">
                               {pickup
-                                ? "We will confirm the yard address and a pickup time when we reply."
+                                ? "We will confirm a pickup time when we reply."
                                 : MINIMUM_ORDER}
                             </p>
                             <FormMessage />
@@ -633,14 +639,23 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Origin &amp; Operations
+                    Where to find us
                   </p>
-                  <p className="font-semibold text-foreground">
-                    {BUSINESS.location}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Dispatching pan-India
-                  </p>
+                  {[BUSINESS.yard, BUSINESS.office].map((place) => (
+                    <div key={place.town} className="mt-2">
+                      <p className="font-semibold text-foreground">
+                        {place.town}
+                      </p>
+                      <address className="text-sm not-italic leading-relaxed text-muted-foreground">
+                        {place.address}
+                      </address>
+                      {place === BUSINESS.yard && (
+                        <p className="text-sm text-muted-foreground">
+                          Open {BUSINESS.hours}
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
 
