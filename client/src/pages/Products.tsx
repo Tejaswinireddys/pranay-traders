@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/business";
-import { GRADES } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS, SMALL_PACKS } from "@/lib/grades";
 import {
   Flame,
   Boxes,
@@ -42,7 +42,7 @@ const PRODUCTS = [
       "Clean, long-lasting burn",
       "Moisture checked prior to bagging",
     ],
-    quantities: ["5 kg", "10 kg", "25 kg", "1 Ton"],
+    quantities: ["10 kg", "20 kg", "25 kg", "50 kg", "1 Ton"],
   },
   {
     id: GRADES.cylindrical.id,
@@ -108,6 +108,10 @@ const PRODUCTS = [
         value: "PP woven, jute sacks, Kraft paper, or jumbo bags",
       },
       {
+        label: "Bag Weights",
+        value: BAG_WEIGHTS,
+      },
+      {
         label: "Weight Control",
         value: "Calibrated scale fill & weighbridge verification",
       },
@@ -126,7 +130,14 @@ const PRODUCTS = [
       "Stackable for clean warehouse storage",
       "Flexible packing options",
     ],
-    quantities: ["25 kg bag", "50 kg bag", "5 Tons", "Full Truckload"],
+    quantities: [
+      "10 kg bag",
+      "20 kg bag",
+      "25 kg bag",
+      "50 kg bag",
+      "5 Tons",
+      "Full Truckload",
+    ],
   },
 ];
 
@@ -145,6 +156,9 @@ export default function Products() {
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Select any grade or click a quantity option below to pre-fill a
             direct quote request with our trade desk.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Bulk bags come in {BAG_WEIGHTS}. {SMALL_PACKS}
           </p>
         </div>
       </section>

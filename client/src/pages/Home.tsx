@@ -6,7 +6,7 @@ import { BurnStage } from "@/components/motion/BurnStage";
 import { SackPour } from "@/components/motion/SackPour";
 import { useReducedMotion } from "@/components/motion/scroll";
 import { BUSINESS, whatsappLink } from "@/lib/business";
-import { GRADES } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS } from "@/lib/grades";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { PHOTOS } from "@/lib/photos";
@@ -34,7 +34,7 @@ const PRODUCTS = [
   {
     id: GRADES.bags.id,
     title: GRADES.bags.name,
-    desc: "Packed in heavy-duty PP woven, jute, or Kraft paper bags in 5 kg to 50 kg weights with private-label options.",
+    desc: `Packed in heavy-duty PP woven, jute, or Kraft paper bags of ${BAG_WEIGHTS}, with private-label options.`,
     img: PHOTOS.yardSacksOpenWide,
   },
 ];

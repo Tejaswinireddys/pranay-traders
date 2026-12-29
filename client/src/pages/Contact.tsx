@@ -6,7 +6,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { insertInquirySchema, type InsertInquiry } from "@shared/schema";
 import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
-import { GRADES } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS, SMALL_PACKS } from "@/lib/grades";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -371,6 +371,9 @@ export default function Contact() {
                                 value={field.value ?? ""}
                               />
                             </FormControl>
+                            <p className="text-xs text-muted-foreground">
+                              {SMALL_PACKS}
+                            </p>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -415,7 +418,7 @@ export default function Contact() {
                             placeholder={
                               isQuestion
                                 ? "Tell us what you need. For an existing order, include the order date and quantity."
-                                : "Specify bag weight (10 kg / 25 kg / 50 kg), GST billing, and expected delivery schedule..."
+                                : `Specify bag weight (${BAG_WEIGHTS}), GST billing, and expected delivery schedule...`
                             }
                             data-testid="input-message"
                             {...field}

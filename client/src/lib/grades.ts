@@ -5,3 +5,7 @@ export const GRADES = {
   bbq: { id: "bbq-charcoal", name: "Restaurant & BBQ Grade" },
   bags: { id: "bulk-bags", name: "Wholesale & OEM Bags" },
 } as const;
+
+export const BAG_WEIGHTS = "10, 20, 25 or 50 kg";
+export const SMALL_PACKS =
+  "Small 2 kg and 5 kg packs are sold on Flipkart and Amazon.";
