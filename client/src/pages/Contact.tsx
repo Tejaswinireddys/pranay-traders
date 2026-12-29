@@ -6,7 +6,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { insertInquirySchema, type InsertInquiry } from "@shared/schema";
 import { BUSINESS, whatsappLink, mailtoLink } from "@/lib/business";
-import { GRADES, BAG_WEIGHTS, SMALL_PACKS } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS, MINIMUM_ORDER, YARD_PICKUP } from "@/lib/grades";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -56,6 +56,7 @@ export default function Contact() {
   const { toast } = useToast();
   const [mode, setMode] = useState<BuyerMode>("domestic");
   const [productGrade, setProductGrade] = useState(PRODUCT_GRADES[0]);
+  const [pickup, setPickup] = useState(false);
   const [topic, setTopic] = useState(TOPICS[0].value);
   const [fallbackSummary, setFallbackSummary] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -86,6 +87,7 @@ export default function Contact() {
     if (paramProduct && PRODUCT_GRADES.includes(paramProduct)) {
       setProductGrade(paramProduct);
     }
+    if (params.has("pickup")) setPickup(true);
     if (paramQty) {
       form.setValue("quantity", paramQty);
     }
@@ -102,6 +104,9 @@ export default function Contact() {
   const kind = isQuestion ? "message" : "request";
   const orderType = isQuestion ? topic : "Domestic";
 
+  const destination = (data: InsertInquiry) =>
+    isQuestion ? "" : pickup ? YARD_PICKUP : data.location;
+
   const buildFormattedMessage = (data: InsertInquiry) => {
     const contact = [
       `Name / Company: ${data.name}`,
@@ -114,7 +119,11 @@ export default function Contact() {
           "Order Type: Domestic (India)",
           `Product Grade: ${productGrade}`,
           data.quantity ? `Quantity / Volume: ${data.quantity}` : null,
-          data.location ? `Delivery City & State: ${data.location}` : null,
+          pickup
+            ? `Collection: ${YARD_PICKUP}`
+            : data.location
+              ? `Delivery City & State: ${data.location}`
+              : null,
           ...contact,
           `Details: ${data.message}`,
         ];
@@ -126,7 +135,8 @@ export default function Contact() {
       return apiRequest("POST", "/api/inquiries", {
         ...data,
         // Fields hidden in this mode may still hold text typed in another one.
-        ...(isQuestion && { quantity: "", location: "" }),
+        ...(isQuestion && { quantity: "" }),
+        location: destination(data),
         orderType,
         product: isQuestion ? "" : productGrade,
         website,
@@ -292,6 +302,34 @@ export default function Contact() {
                           ))}
                         </select>
                       </div>
+                      <fieldset>
+                        <legend className="mb-2 text-sm font-medium text-foreground">
+                          Delivery or yard pickup?
+                        </legend>
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {[
+                            { value: false, label: "Deliver to me" },
+                            {
+                              value: true,
+                              label: "I'll collect from the yard",
+                            },
+                          ].map((option) => (
+                            <label
+                              key={option.label}
+                              className="flex cursor-pointer items-center gap-2.5 rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground has-[:checked]:border-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
+                            >
+                              <input
+                                type="radio"
+                                name="pickup"
+                                checked={pickup === option.value}
+                                onChange={() => setPickup(option.value)}
+                                className="h-4 w-4 accent-primary"
+                              />
+                              {option.label}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
                     </div>
                   )}
 
@@ -365,14 +403,20 @@ export default function Contact() {
                             <FormLabel>Quantity Required</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="e.g. 500 kg, 10 Tons"
+                                placeholder={
+                                  pickup
+                                    ? "How many bags or tonnes"
+                                    : "e.g. one truckload"
+                                }
                                 data-testid="input-quantity"
                                 {...field}
                                 value={field.value ?? ""}
                               />
                             </FormControl>
                             <p className="text-xs text-muted-foreground">
-                              {SMALL_PACKS}
+                              {pickup
+                                ? "We will confirm the yard address and a pickup time when we reply."
+                                : MINIMUM_ORDER}
                             </p>
                             <FormMessage />
                           </FormItem>
@@ -381,7 +425,7 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {!isQuestion && (
+                  {!isQuestion && !pickup && (
                     <FormField
                       control={form.control}
                       name="location"
@@ -640,7 +684,8 @@ export default function Contact() {
                   truckloads across India
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Tell us the delivery city and we quote for that load.
+                  Tell us the delivery city and we quote for that load. Nearby
+                  buyers can collect smaller loads from our yard.
                 </p>
               </div>
             </div>

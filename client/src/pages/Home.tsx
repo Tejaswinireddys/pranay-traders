@@ -6,7 +6,7 @@ import { BurnStage } from "@/components/motion/BurnStage";
 import { SackPour } from "@/components/motion/SackPour";
 import { useReducedMotion } from "@/components/motion/scroll";
 import { BUSINESS, whatsappLink } from "@/lib/business";
-import { GRADES, BAG_WEIGHTS } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS, MINIMUM_ORDER } from "@/lib/grades";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import { PHOTOS } from "@/lib/photos";
@@ -41,7 +41,7 @@ const PRODUCTS = [
 
 const FACTS = [
   { label: "Origin", value: "Andhra Pradesh, India" },
-  { label: "Delivery", value: "Full truckload, pan-India" },
+  { label: "Delivery", value: "From one truckload, pan-India" },
   { label: "Quality", value: "Screened & weighbridge verified" },
 ];
 
@@ -235,7 +235,7 @@ export default function Home() {
             <p className="mt-5 max-w-prose lg:mt-0 leading-relaxed text-muted-foreground">
               Full truckload and recurring bagged deliveries for wholesalers,
               hotels, restaurants, tandoor kitchens, and industrial buyers, with
-              GST invoicing and weighbridge verification.
+              GST invoicing and weighbridge verification. {MINIMUM_ORDER}
             </p>
             <Button asChild variant="outline" className="mt-7 font-semibold">
               <Link href="/contact?mode=domestic">

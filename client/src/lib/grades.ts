@@ -7,5 +7,7 @@ export const GRADES = {
 } as const;
 
 export const BAG_WEIGHTS = "10, 20, 25 or 50 kg";
-export const SMALL_PACKS =
-  "Small 2 kg and 5 kg packs are sold on Flipkart and Amazon.";
+export const MINIMUM_ORDER =
+  "Delivery starts at one truckload. Nearby buyers can collect smaller loads from our yard.";
+/** Saved as the destination when the buyer collects, so keep this exact text. */
+export const YARD_PICKUP = "Yard pickup";

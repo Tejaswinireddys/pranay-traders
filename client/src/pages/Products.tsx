@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/business";
-import { GRADES, BAG_WEIGHTS, SMALL_PACKS } from "@/lib/grades";
+import { GRADES, BAG_WEIGHTS, MINIMUM_ORDER, YARD_PICKUP } from "@/lib/grades";
 import {
   Flame,
   Boxes,
@@ -13,6 +13,13 @@ import {
 import { SiWhatsapp } from "react-icons/si";
 import { PHOTOS } from "@/lib/photos";
 import { Photo } from "@/components/Photo";
+
+const QUANTITIES = [
+  "One truckload",
+  "Several truckloads",
+  "Monthly truckloads",
+  YARD_PICKUP,
+];
 
 const PRODUCTS = [
   {
@@ -42,7 +49,6 @@ const PRODUCTS = [
       "Clean, long-lasting burn",
       "Moisture checked prior to bagging",
     ],
-    quantities: ["10 kg", "20 kg", "25 kg", "50 kg", "1 Ton"],
   },
   {
     id: GRADES.cylindrical.id,
@@ -65,7 +71,6 @@ const PRODUCTS = [
       "Screened to keep fines and dust minimal",
       "Scheduled monthly contract supply",
     ],
-    quantities: ["10 Tons", "Monthly Contract"],
   },
   {
     id: GRADES.bbq.id,
@@ -94,7 +99,6 @@ const PRODUCTS = [
       "Clean uniform lump grading",
       "Recurring supply for hospitality chains",
     ],
-    quantities: ["10 kg", "25 kg", "1 Ton", "Monthly Supply"],
   },
   {
     id: GRADES.bags.id,
@@ -117,7 +121,7 @@ const PRODUCTS = [
       },
       {
         label: "Domestic Dispatch",
-        value: "Full Truckload (FTL) across India",
+        value: "Full truckload across India, or collect from our yard",
       },
       {
         label: "Private Label",
@@ -129,14 +133,6 @@ const PRODUCTS = [
       "Consistent net weight per bag",
       "Stackable for clean warehouse storage",
       "Flexible packing options",
-    ],
-    quantities: [
-      "10 kg bag",
-      "20 kg bag",
-      "25 kg bag",
-      "50 kg bag",
-      "5 Tons",
-      "Full Truckload",
     ],
   },
 ];
@@ -158,7 +154,7 @@ export default function Products() {
             direct quote request with our trade desk.
           </p>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-            Bulk bags come in {BAG_WEIGHTS}. {SMALL_PACKS}
+            {MINIMUM_ORDER} Bags come in {BAG_WEIGHTS}.
           </p>
         </div>
       </section>
@@ -232,8 +228,9 @@ export default function Products() {
                   Opens a pre-filled quote
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
-                  {p.quantities.map((q) => {
-                    const href = `/contact?mode=domestic&product=${encodeURIComponent(p.title)}&qty=${encodeURIComponent(q)}`;
+                  {QUANTITIES.map((q) => {
+                    const pickup = q === YARD_PICKUP;
+                    const href = `/contact?mode=domestic&product=${encodeURIComponent(p.title)}&${pickup ? "pickup=1" : `qty=${encodeURIComponent(q)}`}`;
                     return (
                       <Link
                         key={q}
